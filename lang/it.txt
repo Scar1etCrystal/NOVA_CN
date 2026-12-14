@@ -1,0 +1,2131 @@
+# NOVA translation: Italiano
+# Italian: written for the owner (native speaker) to check; S9 names from the Panasonic DC-S9 Italian manual; camera terms from the GX80's own Italian menu.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code it
+@name Italiano
+@status draft
+
+NOVA settings reset
+= Impostazioni NOVA azzerate
+
+Custom tone
+= Tono personalizzato
+
+Camera default
+= Predefinito fotocamera
+
+shadows
+= ombre
+
+highlights
+= luci
+
+My looks
+= I miei look
+
+Mix 
+= Mix 
+
+The camera's own curve for the selected Photo Style.
+= La curva della fotocamera per lo Stile foto selezionato.
+
+Active
+= Attivo
+
+Look off
+= Look disattivato
+
+Could not load LUT
+= Impossibile caricare la LUT
+
+LUT off
+= LUT disattivata
+
+Off
+= Off
+
+No NOVALUTS.BIN
+= Manca NOVALUTS.BIN
+
+Live LUT library
+= Libreria Live LUT
+
+No look
+= Nessun look
+
+Camera curves and colour
+= Curve e colori della fotocamera
+
+Tone curve and colour response, set SET to switch on or off
+= Curva di tono e risposta colore; SET per attivare o disattivare
+
+LOOKnn.GXL files from the card (tools/mklook.py)
+= File LOOKnn.GXL dalla scheda (tools/mklook.py)
+
+Look library
+= Libreria look
+
+No LUT
+= Nessuna LUT
+
+Switch the 3D LUT stage off
+= Disattiva lo stadio LUT 3D
+
+SET loads it into the camera's 9x9x9 colour table
+= SET la carica nella tabella colore 9x9x9 della fotocamera
+
+Applied live to the viewfinder, photos and video
+= Applicata dal vivo a mirino, foto e video
+
+Contrast
+= Contrasto
+
+S-curve around middle grey
+= Curva a S attorno al grigio medio
+
+Shadows
+= Ombre
+
+Open or deepen the dark tones
+= Apri o approfondisci i toni scuri
+
+Highlights
+= Luci
+
+Brighten or hold back the bright tones
+= Schiarisci o trattieni i toni chiari
+
+Midtones
+= Toni medi
+
+Overall brightness without moving black or white
+= Luminosità generale senza spostare nero e bianco
+
+Black level
+= Livello del nero
+
+Raise the darkest output (matte look, video pedestal)
+= Alza l'uscita più scura (look opaco, piedistallo video)
+
+White level
+= Livello del bianco
+
+Lower the brightest output
+= Abbassa l'uscita più chiara
+
+Tone tuner
+= Regolazione toni
+
+Colour mixer
+= Mixer colori
+
+bar = saturation, number = hue
+= barra = saturazione, numero = tinta
+
+Rotates this colour band (units to be calibrated)
+= Ruota questa banda di colore (unità da calibrare)
+
+Reds
+= Rossi
+
+Oranges / skin
+= Arancioni / pelle
+
+Yellows
+= Gialli
+
+Greens
+= Verdi
+
+Cyans
+= Ciano
+
+Blues
+= Blu
+
+Violets
+= Viola
+
+Magentas
+= Magenta
+
+Hue per colour
+= Tinta per colore
+
+Saturation of this colour band only
+= Saturazione solo di questa banda di colore
+
+Skin tones live here
+= Qui stanno gli incarnati
+
+Foliage
+= Fogliame
+
+Skies
+= Cieli
+
+Shift each band towards its neighbours
+= Sposta ogni banda verso le vicine
+
+No film variants
+= Nessuna variante della pellicola
+
+Only one scan
+= Una sola scansione
+
+Canonical
+= Originale
+
+Film default
+= Predefinita pellicola
+
+Low
+= Bassa
+
+Standard
+= Standard
+
+High
+= Alta
+
+Lumix
+= Lumix
+
+Rough
+= Grezza
+
+Look
+= Look
+
+Film stocks (3D LUT films), cinema and camera looks
+= Pellicole (film LUT 3D), look cinema e fotocamera
+
+Live LUT
+= Live LUT
+
+3D LUT in the camera's own colour stage: film stocks, false colour
+= LUT 3D nello stadio colore della fotocamera: pellicole, falsi colori
+
+Strength
+= Intensità
+
+Film: blends its 3D LUT toward neutral (0) / full film (100). Other looks: camera curve to look
+= Pellicola: miscela la sua LUT 3D tra neutro (0) e pellicola piena (100). Altri look: dalla curva della fotocamera al look
+
+Film variant
+= Variante pellicola
+
+Other scans of the same stock in the film LUT collection
+= Altre scansioni della stessa pellicola nella raccolta di LUT
+
+Contrast, shadows, highlights and levels on any style
+= Contrasto, ombre, luci e livelli su qualsiasi stile
+
+Saturation and hue for eight colour bands
+= Saturazione e tinta per otto bande di colore
+
+Grain and texture
+= Grana e texture
+
+Grain (photos)
+= Grana (foto)
+
+JPEG photos only (RAW untouched), through the camera's Rough Monochrome grain stage; type Lumix replaces its output by NOVA's Lumix grain. Try single shots first: long bursts may drop it; Exif may say Rough Monochrome
+= Solo foto JPEG (RAW intatti), tramite lo stadio grana di Monocromo sgranato della fotocamera; il tipo Lumix ne sostituisce l'uscita con la grana Lumix di NOVA. Prova prima con scatti singoli: le raffiche lunghe possono perderla; l'Exif può indicare Monocromo sgranato
+
+Grain type
+= Tipo di grana
+
+Lumix: Panasonic's Grain Effect computed by NOVA (fine, mid-tone grain, luma only), adds ~0.7-1.1 s per JPEG (estimate). Bursts and shots under 1.5 s apart get Rough instead. Not yet tried on the camera
+= Lumix: l'effetto grana di Panasonic calcolato da NOVA (grana fine sui toni medi, solo luminanza), aggiunge ~0,7-1,1 s per JPEG (stima). Raffiche e scatti a meno di 1,5 s di distanza ricevono la grana grezza. Non ancora provato sulla fotocamera
+
+Texture (video / live)
+= Texture (video / live)
+
+Options
+= Opzioni
+
+L.Monochrome D in Photo Style
+= L.Monocromatico D in Stile foto
+
+The camera's L.Monochrome gets Panasonic's L.Monochrome D curve; its name stays L.Monochrome
+= L.Monocromatico della fotocamera riceve la curva L.Monocromatico D di Panasonic; il nome resta L.Monocromatico
+
+Look colour
+= Colore del look
+
+Also apply the look's colour response, not only its tone
+= Applica anche la risposta colore del look, non solo il tono
+
+Apply instantly
+= Applica subito
+
+Write tone and saturation into every frame (image-engine hook)
+= Scrive tono e saturazione in ogni fotogramma (aggancio al motore immagine)
+
+Cinelike D / V in Photo Style
+= Cinelike D / V in Stile foto
+
+The firmware's hidden styles 8 and 9 in the camera's own menu
+= Gli stili nascosti 8 e 9 del firmware nel menu della fotocamera
+
+Camera (100)
+= Fotocamera (100)
+
+Camera menu
+= Menu fotocamera
+
+24.00p (crop)
+= 24.00p (ritaglio)
+
+23.98p full width
+= 23.98p larghezza piena
+
+24.00p full width
+= 24.00p larghezza piena
+
+Remove 29:59 limit
+= Rimuovi limite 29:59
+
+Patches the limit check in RAM; reverts at power cycle
+= Modifica il controllo del limite in RAM; torna com'era allo spegnimento
+
+Hidden quality
+= Qualità nascosta
+
+Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
+= Modalità di codifica nascoste (MP4). Registra correttamente; i clip si riproducono sul computer, non nella fotocamera. Rimetti Menu fotocamera prima di spegnere
+
+4K bitrate (experimental)
+= Bitrate 4K (sperimentale)
+
+
+Open gate
+= Open gate
+
+Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo
+= Qualità reg. 4K 24p + Formato 4:3: 3328x2496 24p dall'intera altezza del sensore (crop 1,11). Non con FOTO 4K
+
+4K 24p
+= 4K 24p
+
+Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality
+= Imposta prima Qualità reg. 4K 24p. 24.00p con ritaglio, oppure 23.98/24.00p a larghezza piena (Formato 16:9). Non con Open gate / Qualità nascosta
+
+Ultraviolet
+= Ultravioletto
+
+Full-sensor open gate only: swaps the sensor's colour phase for a purple dream look
+= Solo open gate a sensore pieno: scambia la fase colore del sensore per un look viola onirico
+
+Synchro Scan
+= Synchro Scan
+
+Creative Video mode: shutter 1/frequency to remove banding from screens and lights; the camera keeps showing its Tv
+= Modalità Filmato creativo: otturatore 1/frequenza per eliminare le bande di schermi e luci; la fotocamera continua a mostrare il suo tempo
+
+Frequency
+= Frequenza
+
+0.1 Hz steps. Peek (DISP.) and turn the dial to tune it while watching the picture
+= Passi di 0,1 Hz. Anteprima (DISP.) e gira la ghiera per regolarla guardando l'immagine
+
+Audio
+= Audio
+
+Auto level control off
+= Controllo automatico livello off
+
+Fixed microphone gain: no pumping, but watch for clipping
+= Guadagno microfono fisso: nessun pompaggio, ma attenzione alla saturazione
+
+Black
+= Nero
+
+90% (action)
+= 90% (azione)
+
+80% (title)
+= 80% (titoli)
+
+Frame guide
+= Cornice guida
+
+Cinema and social-format frame lines over live view
+= Linee di formato cinema e social sulla visione live
+
+Outside the frame
+= Fuori dalla cornice
+
+Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there
+= Scurisce l'area che la cornice guida taglia via. Dove coprirebbe le info della fotocamera resta uno spazio
+
+Safe area
+= Area di sicurezza
+
+Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)
+= Cornice dell'area di sicurezza broadcast nell'immagine (terzi e centro: usa Linee guida / Indicatore centro della fotocamera)
+
+Exposure comp. in M
+= Comp. esposizione in M
+
+Lets the camera's own exposure compensation work in M (useful with Auto ISO)
+= La compensazione dell'esposizione della fotocamera funziona anche in M (utile con ISO auto)
+
+Stock
+= Originale
+
+S9 colours
+= Colori S9
+
++ flat images
+= + immagini piatte
+
++ black background
+= + sfondo nero
+
++ typeface
+= + carattere
+
+Full S9 (rows)
+= S9 completo (righe)
+
+Lumix yellow
+= Giallo Lumix
+
+Leica red
+= Rosso Leica
+
+Teal
+= Verde acqua
+
+Mono
+= Mono
+
+Hold MENU
+= Tieni premuto MENU
+
+Hold DISP.
+= Tieni premuto DISP.
+
+Hold Fn1
+= Tieni premuto Fn1
+
+Screen
+= Schermo
+
+LED + Screen
+= LED + schermo
+
+Lumix S9
+= Lumix S9
+
+OFF
+= OFF
+
+ON
+= ON
+
+Yellow (S9)
+= Giallo (S9)
+
+Amber
+= Ambra
+
+Language
+= Lingua
+
+Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
+= Auto segue la lingua della fotocamera. Le traduzioni vengono da NOVALANG.BIN sulla scheda; senza di esso NOVA resta in inglese
+
+Menu style
+= Stile menu
+
+Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
+= Lumix S9: una breve pressione di MENU apre un unico menu in stile S9 per impostazioni e NOVA; tenendo premuto MENU si apre ancora questo menu NOVA
+
+S9 menu guide line
+= Riga guida menu S9
+
+Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
+= Tasti funzione in fondo al menu S9 (off = passo righe esatto S9)
+
+S9 selection colour
+= Colore selezione S9
+
+Yellow as in the S9 manual art (default) or the amber of the real S9 screen
+= Giallo come nelle illustrazioni del manuale S9 (predefinito) o l'ambra dello schermo reale della S9
+
+Accent colour
+= Colore d'accento
+
+Open NOVA with
+= Apri NOVA con
+
+A short press keeps its normal camera function
+= Una pressione breve mantiene la normale funzione della fotocamera
+
+Status chip in live view
+= Etichetta di stato in live view
+
+Shows the active look while shooting
+= Mostra il look attivo durante le riprese
+
+Start-up indicator
+= Indicatore di avvio
+
+Shows that NOVA is starting and when it is ready, then disappears by itself: a chip on the screen and / or the camera's lamp
+= Mostra che NOVA si sta avviando e quando è pronta, poi sparisce da solo: un'etichetta sullo schermo e/o la spia della fotocamera
+
+Touch control
+= Comandi touch
+
+On by default: tap any row, drag to scroll, swipe from the left edge to go back. Off: NOVA's menus ignore taps (the panel still never reaches the camera while a menu is open)
+= Attivi di default: tocca una riga, trascina per scorrere, scorri dal bordo sinistro per tornare indietro. Off: i menu di NOVA ignorano i tocchi (con un menu aperto il pannello non arriva comunque alla fotocamera)
+
+Camera UI
+= Interfaccia fotocamera
+
+Camera menu theme
+= Tema menu fotocamera
+
+Restyles the camera's own menus like recent Lumix bodies; each level adds one part
+= Rinnova i menu della fotocamera come le Lumix recenti; ogni livello aggiunge una parte
+
+Red frame while recording
+= Cornice rossa in registrazione
+
+As on recent Lumix bodies
+= Come sulle Lumix recenti
+
+Screenshot
+= Schermata
+
+Save the screen overlay to the card as a BMP
+= Salva la sovrimpressione dello schermo sulla scheda come BMP
+
+NOVA settings
+= Impostazioni NOVA
+
+Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up
+= Salvate automaticamente in NOVA.CFG sulla scheda (poco dopo una modifica, a menu chiuso) e lette all'avvio
+
+Reset NOVA settings
+= Azzera impostazioni NOVA
+
+Every NOVA setting back to its default and switched off; deletes NOVA.CFG
+= Ogni impostazione NOVA torna al valore predefinito e viene disattivata; elimina NOVA.CFG
+
+USB webcam
+= Webcam USB
+
+Runs from the SD card, in RAM only. Battery out = gone.
+= Funziona dalla scheda SD, solo in RAM. Batteria tolta = sparita.
+
+Firmware
+= Firmware
+
+Shutter count
+= Numero scatti
+
+Releases counted by the camera since it was made
+= Scatti contati dalla fotocamera da quando è stata costruita
+
+Looks
+= Look
+
+Video
+= Video
+
+Exposure
+= Esposizione
+
+Focus
+= Fuoco
+
+Overlays
+= Sovrimpressioni
+
+Interface
+= Interfaccia
+
+Tools
+= Strumenti
+
+About
+= Info
+
+Touch Fn5
+= Fn5 touch
+
+Touch Fn6
+= Fn6 touch
+
+Touch Fn7
+= Fn7 touch
+
+Touch Fn8
+= Fn8 touch
+
+Touch Fn9
+= Fn9 touch
+
+None
+= Nessuna
+
+AF point scope
+= Mirino punto AF
+
+Night mode
+= Modalità notte
+
+WB: AWB
+= WB: AWB
+
+WB: Daylight
+= WB: Luce diurna
+
+WB: Cloudy
+= WB: Nuvoloso
+
+WB: Shade
+= WB: Ombra
+
+WB: Incandescent
+= WB: Incandescenza
+
+WB: Flash
+= WB: Flash
+
+WB: White set 1
+= WB: Imp. bianco 1
+
+WB: White set 2
+= WB: Imp. bianco 2
+
+WB: White set 3
+= WB: Imp. bianco 3
+
+WB: White set 4
+= WB: Imp. bianco 4
+
+WB: Colour temp.
+= WB: Temp. colore
+
+Style: Standard
+= Stile: Standard
+
+Style: Vivid
+= Stile: Vivida
+
+Style: Natural
+= Stile: Naturale
+
+Style: Monochrome
+= Stile: Monocromatica
+
+Style: L.Monochrome
+= Stile: L.Monocrom.
+
+Style: Scenery
+= Stile: Panorama
+
+Style: Portrait
+= Stile: Ritratto
+
+Style: Custom
+= Stile: Personalizzato
+
+Style: Cinelike D
+= Stile: Cinelike D
+
+Style: Cinelike V
+= Stile: Cinelike V
+
+Video record
+= Registrazione video
+
+Rec / playback switch
+= Cambio reg. / riproduzione
+
+Operation lock
+= Blocco comandi
+
+Open NOVA
+= Apri NOVA
+
+firmware bytes differ (v1.2 only)
+= byte del firmware diversi (solo v1.2)
+
+not possible now
+= non possibile ora
+
+invalid combination
+= combinazione non valida
+
+card error
+= errore della scheda
+
+no valid file
+= nessun file valido
+
+file from another camera / firmware
+= file di un'altra fotocamera / firmware
+
+file length wrong
+= lunghezza del file errata
+
+file damaged (CRC)
+= file danneggiato (CRC)
+
+a value out of range
+= un valore fuori intervallo
+
+leave the C mode first
+= esci prima dalla modalità C
+
+check failed, rolled back
+= verifica fallita, ripristinato
+
+Auto ISO: camera defaults (all bytes restored)
+= ISO auto: valori della fotocamera (tutti i byte ripristinati)
+
+Auto ISO: 
+= ISO auto: 
+
+Auto ISO limits set (camera ISO Limit Set must be OFF)
+= Limiti ISO auto impostati (Imp. lim. ISO della fotocamera deve essere OFF)
+
+Night mode off
+= Modalità notte off
+
+Night mode: 
+= Modalità notte: 
+
+Night mode: monitor + LVF
+= Modalità notte: monitor + LVF
+
+Night mode: monitor
+= Modalità notte: monitor
+
+Night mode: LVF
+= Modalità notte: LVF
+
+On
+= On
+
+Set
+= Impostata
+
+NOVA Fn: 
+= NOVA Fn: 
+
+NOVA Fn: Fn hook site differs
+= NOVA Fn: punto di aggancio Fn diverso
+
+NOVA Fn: that button is already used by NOVA
+= NOVA Fn: quel tasto è già usato da NOVA
+
+NOVA Fn: that button holds no camera function
+= NOVA Fn: quel tasto non ha una funzione della fotocamera
+
+NOVA Fn active (until power-off; camera Fn settings unchanged)
+= NOVA Fn attivo (fino allo spegnimento; impostazioni Fn della fotocamera invariate)
+
+NOVA Fn: no button assigned
+= NOVA Fn: nessun tasto assegnato
+
+Not applied
+= Non applicato
+
+Saved, not applied: change a row
+= Salvato, non applicato: modifica una riga
+
+No button assigned
+= Nessun tasto assegnato
+
+, operation lock ON
+= , blocco comandi ON
+
+Button map
+= Mappa tasti
+
+no button
+= nessun tasto
+
+NOVA Fn B
+= NOVA Fn B
+
+NOVA Fn A
+= NOVA Fn A
+
+Camera Fn settings stay as
+= Le impostazioni Fn della fotocamera
+
+they are; the button is back
+= restano com'erano; il tasto torna
+
+at power-off or when Off.
+= allo spegnimento o con Off.
+
+Multi metering
+= Esposimetro multiplo
+
+/6 EV
+= /6 EV
+
+Added to the metered exposure in multi metering (+ = brighter); exposure compensation still adds on top
+= Aggiunto all'esposizione misurata con l'esposimetro multiplo (+ = più chiaro); la compensazione dell'esposizione si somma
+
+Centre weighted
+= Centro pesato
+
+Offset for centre-weighted metering
+= Correzione per la misurazione a centro pesato
+
+Spot
+= Spot
+
+Offset for spot metering
+= Correzione per la misurazione spot
+
+Exposure offset adjust
+= Regolazione offset esposizione
+
+Per metering mode, like newer Lumix cameras
+= Per modalità esposimetrica, come sulle Lumix più recenti
+
+Monitor in red
+= Monitor in rosso
+
+Rear monitor: live view and camera info shown in red
+= Monitor posteriore: visione live e info della fotocamera in rosso
+
+Monitor level
+= Livello monitor
+
+Red brightness 1 (dim) .. 5 (full)
+= Luminosità del rosso 1 (debole) .. 5 (piena)
+
+LVF in red
+= LVF in rosso
+
+Viewfinder in red (switches with the eye sensor by itself)
+= Mirino in rosso (cambia da solo con il sensore occhi)
+
+LVF level
+= Livello LVF
+
+Brightness to red
+= Luminosità in rosso
+
+On: the whole picture as red brightness (blue and green stay visible). Off: red channel only
+= On: tutta l'immagine come luminosità rossa (blu e verde restano visibili). Off: solo il canale rosso
+
+Also as an Fn function (NOVA Fn)
+= Anche come funzione Fn (NOVA Fn)
+
+Camera (MF assist)
+= Fotocamera (Assist. MF)
+
+Toggle
+= Alterna
+
+Hold (Fn1 / Fn2)
+= Tieni premuto (Fn1 / Fn2)
+
+Camera setting
+= Impostazione fotocamera
+
+Full
+= Pieno
+
+Magnification
+= Ingrandimento
+
+Enlargement while the scope is open; the camera's MF-assist value comes back when it closes
+= Ingrandimento mentre il mirino è aperto; alla chiusura torna il valore di Assist. MF della fotocamera
+
+Button behaviour
+= Comportamento tasto
+
+Toggle: press opens, next press closes. Hold: open while held (only on Fn1 / Fn2)
+= Alterna: una pressione apre, la successiva chiude. Tieni premuto: aperto finché premuto (solo su Fn1 / Fn2)
+
+Display
+= Visualizzazione
+
+Full screen or picture-in-picture
+= Schermo intero o immagine nell'immagine
+
+Also in AFS without AF lock
+= Anche in AFS senza blocco AF
+
+Untested: opens the scope in AFS without half-press. Leave off for the first tests
+= Non provato: apre il mirino in AFS senza mezza pressione. Lascialo off per le prime prove
+
+Works in MF, or AFS with AF+MF on while AF is locked
+= Funziona in MF, oppure in AFS con AF+MF attivo e AF bloccato
+
+NOVA Fn A: button
+= NOVA Fn A: tasto
+
+Camera Fn button that runs function A (not the one that opens NOVA)
+= Tasto Fn della fotocamera che esegue la funzione A (non quello che apre NOVA)
+
+NOVA Fn A: function
+= NOVA Fn A: funzione
+
+What that button does. Open NOVA = the NOVA menu (S9 style: its NOVA tab)
+= Cosa fa quel tasto. Apri NOVA = il menu NOVA (stile S9: la sua scheda NOVA)
+
+NOVA Fn B: button
+= NOVA Fn B: tasto
+
+A second button with its own function
+= Un secondo tasto con la sua funzione
+
+NOVA Fn B: function
+= NOVA Fn B: funzione
+
+State
+= Stato
+
+Assignments are kept in NOVA.CFG; nothing is written to camera settings
+= Le assegnazioni restano in NOVA.CFG; nelle impostazioni della fotocamera non viene scritto nulla
+
+Apply at start-up
+= Applica all'avvio
+
+Off (default): the functions of this page are installed only when you change one of their rows. On: at every start
+= Off (predefinito): le funzioni di questa pagina vengono installate solo quando cambi una delle loro righe. On: a ogni avvio
+
+Lock cursor keys
+= Blocca tasti cursore
+
+What the Operation lock function blocks; press the same Fn again to unlock
+= Cosa blocca la funzione Blocco comandi; premi di nuovo lo stesso Fn per sbloccare
+
+Lock dials
+= Blocca ghiere
+
+Both dials and the dial press
+= Entrambe le ghiere e la pressione della ghiera
+
+Lock DISP.
+= Blocca DISP.
+
+WB / style while recording
+= WB / stile in registrazione
+
+Allow the one-press WB and Photo Style functions during video recording
+= Consente le funzioni WB e Stile foto con una pressione durante la registrazione video
+
+NOVA Fn
+= NOVA Fn
+
+Which camera Fn button runs which NOVA function
+= Quale tasto Fn della fotocamera esegue quale funzione NOVA
+
+Saved 
+= Salvato 
+
+Save failed: 
+= Salvataggio non riuscito: 
+
+File OK
+= File OK
+
+File: 
+= File: 
+
+File cleared
+= File cancellato
+
+Delete failed: 
+= Eliminazione non riuscita: 
+
+Include C1-C3 slots
+= Includi gli slot C1-C3
+
+Also save the custom-mode slots
+= Salva anche gli slot delle modalità personalizzate
+
+Save to card
+= Salva su scheda
+
+Reads the camera's settings (no change to the camera) and writes the file
+= Legge le impostazioni della fotocamera (senza modificarla) e scrive il file
+
+Check file
+= Verifica file
+
+Validates CRC, camera model, firmware and every value, without changing anything
+= Controlla CRC, modello, firmware e ogni valore, senza modificare nulla
+
+Delete file
+= Elimina file
+
+Overwrites the file with an invalid header
+= Sovrascrive il file con un'intestazione non valida
+
+Last result
+= Ultimo risultato
+
+Result of the last action
+= Risultato dell'ultima azione
+
+Camera settings
+= Impostazioni fotocamera
+
+Shooting settings + Photo Style rows; never calibration, region or counters
+= Impostazioni di ripresa + righe di Stile foto; mai calibrazione, regione o contatori
+
+Fn: not possible in this mode
+= Fn: non possibile in questa modalità
+
+Fn: refused
+= Fn: rifiutato
+
+Auto ISO
+= ISO auto
+
+Min. shutter speed
+= Tempo minimo otturatore
+
+P / A photo with Auto ISO: slowest shutter before ISO goes up (AUTO = camera: 1/60, 1/f above 60 mm). Camera ISO Limit Set must be OFF
+= Foto P / A con ISO auto: il tempo più lungo prima che salgano gli ISO (AUTO = fotocamera: 1/60, 1/f oltre 60 mm). Imp. lim. ISO della fotocamera deve essere OFF
+
+ISO Auto min. (photo)
+= ISO auto min. (foto)
+
+ISO Auto lower limit: lowest ISO Auto ISO uses for photos (camera: 200; 100/125/160 = extended low ISO)
+= Limite inferiore ISO auto: l'ISO più basso che ISO auto usa per le foto (fotocamera: 200; 100/125/160 = ISO esteso basso)
+
+ISO Auto max. (photo)
+= ISO auto max. (foto)
+
+ISO Auto upper limit: highest ISO for photos (camera: 3200). Camera ISO Limit Set must be OFF, or it overrides this
+= Limite superiore ISO auto: l'ISO più alto per le foto (fotocamera: 3200). Imp. lim. ISO della fotocamera deve essere OFF, altrimenti prevale
+
+ISO Auto max. (video)
+= ISO auto max. (video)
+
+ISO Auto upper limit for video (Creative Video) (also moves the i.ISO ceiling). No video lower limit: not safely portable
+= Limite superiore ISO auto per il video (Filmato creativo) (sposta anche il tetto di i.ISO). Nessun limite inferiore video: non trasferibile in sicurezza
+
+Per metering mode, 1/6 EV steps up to +-1 EV, on top of exposure compensation
+= Per modalità esposimetrica, passi di 1/6 EV fino a ±1 EV, oltre alla compensazione dell'esposizione
+
+Enlarges the AF area on an Fn press (MF, or AFS + AF+MF with AF locked). Assign it in Interface > NOVA Fn
+= Ingrandisce l'area AF premendo un Fn (MF, oppure AFS + AF+MF con AF bloccato). Assegnalo in Interfaccia > NOVA Fn
+
+Monitor and viewfinder in red to keep your eyes dark-adapted; separate for monitor and LVF
+= Monitor e mirino in rosso per mantenere gli occhi adattati al buio; separato per monitor e LVF
+
+Put a NOVA function (one-press WB / style, AF scope, night mode, open NOVA ...) on a camera Fn button
+= Metti una funzione NOVA (WB / stile con una pressione, mirino AF, modalità notte, apri NOVA ...) su un tasto Fn della fotocamera
+
+Save / restore camera settings
+= Salva / ripristina impostazioni fotocamera
+
+Camera settings to a file on the card (NOVACSnn.BIN) and check it
+= Impostazioni della fotocamera in un file sulla scheda (NOVACSnn.BIN) e sua verifica
+
+Camera style
+= Stile fotocamera
+
+MY LOOKS
+= I MIEI LOOK
+
+Film Simulation
+= Simulazione pellicola
+
+Recording limits, hidden bitrates, audio
+= Limiti di registrazione, bitrate nascosti, audio
+
+Exposure & Focus
+= Esposizione e fuoco
+
+Exposure in M, Auto ISO, AF point scope
+= Esposizione in M, ISO auto, mirino punto AF
+
+Frame guides and safe area
+= Cornici guida e area di sicurezza
+
+How NOVA looks, opens and behaves
+= Come NOVA appare, si apre e si comporta
+
+Settings file, USB webcam, camera settings
+= File impostazioni, webcam USB, impostazioni fotocamera
+
+Version, firmware and this camera
+= Versione, firmware e questa fotocamera
+
+Fine-tune
+= Regolazione fine
+
+Strength, tone and colour on top of the film
+= Intensità, tono e colore sopra la pellicola
+
+Formula
+= Formula
+
+Opacity
+= Opacità
+
+0% = the base only (camera style, or plain V-Log L), 100% = the full LUT
+= 0% = solo la base (stile fotocamera o V-Log L semplice), 100% = la LUT piena
+
+Not available yet: still being researched
+= Non ancora disponibile: ancora in fase di studio
+
+Live LUT off
+= Live LUT disattivata
+
+Base V-Log L: the LUT gets V-Log input
+= Base V-Log L: la LUT riceve un ingresso V-Log
+
+Base camera style: on top of the Photo Style
+= Base stile fotocamera: sopra lo Stile foto
+
+Built-in LUTs are Rec.709 LUTs: base camera style
+= Le LUT integrate sono LUT Rec.709: base stile fotocamera
+
+Film unloaded: camera style
+= Pellicola rimossa: stile fotocamera
+
+Loaded
+= Caricata
+
+Last section
+= Ultima sezione
+
+First section
+= Prima sezione
+
+Open
+= Apri
+
+Step
+= Passo
+
+Change
+= Cambia
+
+Choose
+= Scegli
+
+Run…
+= Esegui…
+
+Run
+= Esegui
+
+EXPERIMENTAL
+= SPERIMENTALE
+
+COMING LATER
+= IN ARRIVO
+
+ to 
+=  a 
+
+Select
+= Seleziona
+
+Back
+= Indietro
+
+Peek
+= Anteprima
+
+ loaded
+=  caricata
+
+ films on the shelf
+=  pellicole sullo scaffale
+
+Off  ·  
+= Off  ·  
+
+ LUTs
+=  LUT
+
+No film
+= Nessuna pellicola
+
+Camera colour
+= Colore fotocamera
+
+Tap to load a film
+= Tocca per caricare una pellicola
+
+IN CAMERA
+= IN FOTOCAMERA
+
+Move
+= Sposta
+
+Close
+= Chiudi
+
+Card
+= Scheda
+
+Built-in
+= Integrate
+
+On the card
+= Sulla scheda
+
+V-Log L
+= V-Log L
+
+Rec.709
+= Rec.709
+
+Input base
+= Base di ingresso
+
+OF THE ACTIVE CARD LUT
+= DELLA LUT ATTIVA SULLA SCHEDA
+
+BUILT-IN: CAMERA STYLE
+= INTEGRATE: STILE FOTOCAMERA
+
+CAMERA COLOUR
+= COLORE FOTOCAMERA
+
+Switch the 3D LUT stage off: the camera's own colour
+= Disattiva lo stadio LUT 3D: il colore proprio della fotocamera
+
+V-Log L: NOVA sets the V-Log L curve and feeds the LUT V-Log, as Lumix Real Time LUTs
+= V-Log L: NOVA imposta la curva V-Log L e passa alla LUT un segnale V-Log, come le LUT in tempo reale Lumix
+
+Tap to load it into the camera's 9x9x9 colour table, tap again to switch it off
+= Tocca per caricarla nella tabella colore 9x9x9 della fotocamera, tocca di nuovo per disattivarla
+
+READING THE CARD…
+= LETTURA DELLA SCHEDA…
+
+OPACITY 
+= OPACITÀ 
+
+LUT PREVIEW
+= ANTEPRIMA LUT
+
+Pack
+= Pacchetto
+
+Apply
+= Applica
+
+No film: the camera's own Photo Style
+= Nessuna pellicola: lo Stile foto della fotocamera
+
+FILM LOADED
+= PELLICOLA CARICATA
+
+Film
+= Pellicola
+
+Shelf
+= Scaffale
+
+Unload
+= Rimuovi
+
+Load
+= Carica
+
+Details
+= Dettagli
+
+Try live
+= Prova dal vivo
+
+SWIPE: FILMS  ·  UP / DOWN: SHELVES
+= SCORRI: PELLICOLE  ·  SU / GIÙ: SCAFFALI
+
+ON THE SHELF
+= SULLO SCAFFALE
+
+VS CAMERA
+= RISPETTO ALLA FOTOCAMERA
+
+CHARACTER
+= CARATTERE
+
+Grain
+= Grana
+
+Punch
+= Incisività
+
+Colour
+= Colore
+
+Warmth
+= Calore
+
+none: black and white
+= nessuno: bianco e nero
+
+CHART  ·  FROM ITS LUT
+= TABELLA  ·  DALLA SUA LUT
+
+CHART
+= TABELLA
+
+Load film
+= Carica pellicola
+
+Use camera
+= Usa fotocamera
+
+3D LUT "
+= LUT 3D "
+
+ variants in Fine-tune
+=  varianti in Regolazione fine
+
+NOVA look "
+= Look NOVA "
+
+"  ·  ‹ › previous / next film
+= "  ·  ‹ › pellicola precedente / successiva
+
+No film: whatever Photo Style the camera is set to
+= Nessuna pellicola: qualunque Stile foto sia impostato sulla fotocamera
+
+Button
+= Tasto
+
+LIVE LUT
+= LIVE LUT
+
+LOADS LIVE
+= SI CARICA DAL VIVO
+
+Cancel
+= Annulla
+
+Done
+= Fatto
+
+This cannot be undone.
+= Non si può annullare.
+
+Yes, go ahead
+= Sì, procedi
+
+<  >  STEP   ·   SET  DONE
+= <  >  PASSO   ·   SET  FATTO
+
+Real Time LUT
+= LUT in tempo reale
+
+Add
+= Aggiungi
+
+Sorting
+= Ordinamento
+
+Delete
+= Elimina
+
+Display from My Menu
+= Visual. da Mio menu
+
+Image Quality
+= Qualità immagine
+
+Flash
+= Flash
+
+Others (Photo)
+= Altro (foto)
+
+Image Format
+= Formato immagine
+
+Others (Video)
+= Altro (video)
+
+Focus/Shutter
+= Fuoco/otturatore
+
+Operation
+= Funzionamento
+
+(Photo)
+= (Foto)
+
+(Video)
+= (Video)
+
+Lens
+= Obiettivo
+
+Monitor
+= Monitor
+
+IN/OUT
+= IN/OUT
+
+Setting
+= Impostazioni
+
+Playback Mode
+= Modalità riproduzione
+
+Process Image
+= Elabora immagine
+
+Delete Info
+= Elimina info
+
+Edit Image
+= Modifica immagine
+
+Others
+= Altro
+
+Playback
+= Riproduzione
+
+Page 1
+= Pagina 1
+
+Page 2
+= Pagina 2
+
+Page 3
+= Pagina 3
+
+Edit My Menu
+= Modifica Mio menu
+
+Photo
+= Foto
+
+Custom
+= Personal.
+
+Setup
+= Impostazioni
+
+My Menu
+= Mio menu
+
+Play
+= Riprod.
+
+Not available while recording
+= Non disponibile durante la registrazione
+
+This item cannot be set in the current mode
+= Questa voce non può essere impostata nella modalità corrente
+
+This function is not available
+= Questa funzione non è disponibile
+
+Not available yet
+= Non ancora disponibile
+
+This item cannot be registered
+= Questa voce non può essere registrata
+
+Registered in My Menu
+= Registrato in Mio menu
+
+Already registered
+= Già registrato
+
+My Menu is full (23 items)
+= Mio menu è pieno (23 voci)
+
+Nothing to sort
+= Niente da ordinare
+
+My Menu is empty
+= Mio menu è vuoto
+
+Order changed
+= Ordine modificato
+
+Delete this menu item?
+= Eliminare questa voce di menu?
+
+Delete Item
+= Cancella voce
+
+Delete all My Menu items?
+= Eliminare tutte le voci di Mio menu?
+
+Film stocks and looks on a shelf:\nload one, then fine-tune it
+= Pellicole e look su uno scaffale:\ncaricane uno e regolalo
+
+Apply a 3D LUT in the camera's\nown colour stage
+= Applica una LUT 3D nello stadio\ncolore della fotocamera
+
+Add to My Menu
+= Aggiungi a Mio menu
+
+No menu registered
+= Nessun menu registrato
+
+No items
+= Nessuna voce
+
+Help
+= Guida
+
+Register
+= Registra
+
+Enter
+= Entra
+
+Yes
+= Sì
+
+No
+= No
+
+Delete All
+= Elimina tutte
+
+Drop here
+= Rilascia qui
+
+Select item
+= Seleziona voce
+
+Look file from the card
+= File look dalla scheda
+
+Film LUT not found: copy the build-2 NOVALUTS.BIN to the card
+= LUT della pellicola non trovata: copia NOVALUTS.BIN sulla scheda
+
+V-Log L base for the Live LUT
+= Base V-Log L per la Live LUT
+
+Film loaded
+= Pellicola caricata
+
+Tone tuner applied
+= Regolazione toni applicata
+
+Camera style restored
+= Stile della fotocamera ripristinato
+
+Grain: firmware bytes differ, left off
+= Grana: byte del firmware diversi, lasciata off
+
+Lumix grain: firmware bytes differ, Rough grain used
+= Grana Lumix: byte del firmware diversi, usata la grana grezza
+
+Limit check not as expected: left alone
+= Controllo del limite diverso dal previsto: non toccato
+
+29:59 limit removed (takes effect at next recording)
+= Limite 29:59 rimosso (vale dalla prossima registrazione)
+
+29:59 limit restored
+= Limite 29:59 ripristinato
+
+firmware bytes differ: not applied
+= byte del firmware diversi: non applicato
+
+not while recording
+= non durante la registrazione
+
+needs Rec Format MP4
+= serve Formato Rec MP4
+
+leave 4K Photo drive mode first
+= esci prima dalla modalità di scatto FOTO 4K
+
+set the camera's Aspect Ratio to 4:3 first
+= imposta prima il Formato della fotocamera a 4:3
+
+set Rec Quality 4K 24p first
+= imposta prima Qualità reg. 4K 24p
+
+switch 4K 24p off first
+= disattiva prima 4K 24p
+
+Open gate: 
+= Open gate: 
+
+Open gate off
+= Open gate off
+
+Open gate 4:3 24.00p on: re-enter movie mode
+= Open gate 4:3 24.00p attivo: rientra nella modalità video
+
+Open gate 4:3 23.98p on: re-enter movie mode
+= Open gate 4:3 23.98p attivo: rientra nella modalità video
+
+4K 24p off: camera quality back to 4K 23.98p
+= 4K 24p off: qualità della fotocamera di nuovo a 4K 23.98p
+
+4K 24.00p set: re-enter movie mode
+= 4K 24.00p impostato: rientra nella modalità video
+
+4K 23.98p full width set: re-enter movie mode
+= 4K 23.98p a larghezza piena impostato: rientra nella modalità video
+
+4K 24.00p full width set: re-enter movie mode
+= 4K 24.00p a larghezza piena impostato: rientra nella modalità video
+
+4K 24p: switch Open gate off first
+= 4K 24p: disattiva prima Open gate
+
+4K 24p: set Hidden quality back to Camera menu first
+= 4K 24p: rimetti prima Qualità nascosta su Menu fotocamera
+
+4K 24p needs Rec Format MP4
+= 4K 24p richiede Formato Rec MP4
+
+4K 24p: not while recording
+= 4K 24p: non durante la registrazione
+
+4K 24p full width: set the camera's Aspect Ratio to 16:9 first
+= 4K 24p a larghezza piena: imposta prima il Formato della fotocamera a 16:9
+
+4K 24p: set Rec Quality to 4K 24p in the camera menu first
+= 4K 24p: imposta prima Qualità reg. 4K 24p nel menu della fotocamera
+
+Hidden quality: switch 4K 24p off first
+= Qualità nascosta: disattiva prima 4K 24p
+
+Quality override needs Rec Format = MP4
+= La qualità nascosta richiede Formato Rec MP4
+
+Camera quality restored
+= Qualità della fotocamera ripristinata
+
+Synchro Scan off
+= Synchro Scan off
+
+Synchro Scan works in Creative Video mode (M or S): switch the mode dial first
+= Synchro Scan funziona in modalità Filmato creativo (M o S): gira prima la ghiera delle modalità
+
+Synchro Scan: set the Creative Video exposure mode to S or M
+= Synchro Scan: imposta la modalità di esposizione di Filmato creativo su S o M
+
+Synchro Scan: frequency out of range
+= Synchro Scan: frequenza fuori intervallo
+
+Synchro Scan on (Creative Video)
+= Synchro Scan attivo (Filmato creativo)
+
+Exposure compensation in M: on (dial click as in P/A/S)
+= Compensazione esposizione in M: on (scatto della ghiera come in P/A/S)
+
+Exposure compensation in M: off
+= Compensazione esposizione in M: off
+
+USB webcam stopping
+= Webcam USB in arresto
+
+USB webcam is stopping
+= La webcam USB si sta fermando
+
+USB webcam: busy state
+= Webcam USB: stato occupato
+
+USB webcam: Wi-Fi live view is running
+= Webcam USB: è in corso la visione live Wi-Fi
+
+USB webcam: firmware callbacks differ, not started
+= Webcam USB: callback del firmware diverse, non avviata
+
+USB webcam: no live-view capture (recording mode needed)
+= Webcam USB: nessuna acquisizione live (serve la modalità di registrazione)
+
+USB webcam: only in plain live view, not recording
+= Webcam USB: solo in visione live semplice, non in registrazione
+
+USB webcam: configuration refused
+= Webcam USB: configurazione rifiutata
+
+Running  
+= In funzione  
+
+ frames
+=  fotogrammi
+
+Stopping
+= In arresto
+
+Off  (error 
+= Off  (errore 
+
+Auto level control on
+= Controllo automatico livello on
+
+Could not read that LUT (file missing or not a 3D .cube)
+= Impossibile leggere quella LUT (file mancante o non è un .cube 3D)
+
+Image-engine hook site not as expected: live features off
+= Punto di aggancio del motore immagine diverso dal previsto: funzioni dal vivo disattivate
+
+Theme not applied (THEME2UI.BIN / THEMEDCW.BIN missing or firmware differs)
+= Tema non applicato (THEME2UI.BIN / THEMEDCW.BIN mancanti o firmware diverso)
+
+Camera theme on: open a camera menu to see it
+= Tema fotocamera attivo: apri un menu della fotocamera per vederlo
+
+Camera theme off
+= Tema fotocamera off
+
+Cinelike D / V added to Photo Style (names not available)
+= Cinelike D / V aggiunti a Stile foto (nomi non disponibili)
+
+Cinelike D / V added to Photo Style
+= Cinelike D / V aggiunti a Stile foto
+
+Photo Style menu back to stock
+= Menu Stile foto di nuovo originale
+
+Touch hook site not as expected
+= Punto di aggancio touch diverso dal previsto
+
+NOVA ready
+= NOVA pronta
+
+Tone
+= Tono
+
+ +tone
+=  +tono
+
+No limit
+= Nessun limite
+
+starting
+= avvio
+
+Screenshot failed
+= Schermata non riuscita
+
+Settings will be saved when the menu closes
+= Le impostazioni verranno salvate alla chiusura del menu
+
+Not loaded yet
+= Non ancora caricate
+
+Saving after the menu closes
+= Salvataggio alla chiusura del menu
+
+Saved
+= Salvate
+
+Up to date
+= Aggiornate
+
+NOVA settings reset; NOVA.CFG removed
+= Impostazioni NOVA azzerate; NOVA.CFG eliminato
+
+: not restored (camera not set for it)
+= : non ripristinato (fotocamera non impostata per questo)
+
+NOVA.CFG damaged: defaults used
+= NOVA.CFG danneggiato: usati i valori predefiniti
+
+4K 24p off: Rec Quality was changed
+= 4K 24p off: la Qualità reg. è stata cambiata
+
+4K 24p off
+= 4K 24p off
+
+Open gate off: Rec Quality was changed
+= Open gate off: la Qualità reg. è stata cambiata
+
+24.00p file marked playable: 
+= File 24.00p reso riproducibile: 
+
+24.00p playback mark FAILED: 
+= Marcatura di riproduzione 24.00p NON riuscita: 
+
+Open gate off: 4K Photo selected (shares the sensor window)
+= Open gate off: selezionato FOTO 4K (usa la stessa finestra del sensore)
+
+NOVA skipped the last start: the one before did not finish
+= NOVA ha saltato l'ultimo avvio: quello precedente non era terminato
+
+Exposure aids
+= Aiuti all'esposizione
+
+Negative colour
+= Negativo colore
+
+Negative new
+= Negativo moderno
+
+Negative old
+= Negativo d'epoca
+
+Colour slide
+= Diapositiva colore
+
+Print film
+= Pellicola da stampa
+
+Instant
+= Istantanea
+
+Fuji X-Trans
+= Fuji X-Trans
+
+Black & white
+= Bianco e nero
+
+NOVA recipes
+= Ricette NOVA
+
+My LUTs
+= Le mie LUT
+
+Auto (camera)
+= Auto (fotocamera)
+
+AF Assist Light
+= Luce assist AF
+
+AF/AE Lock Hold
+= Mant. bloc AF/AE
+
+Add/Delete Info.
+= Aggiungi/elimina info.
+
+Aspect Ratio
+= Formato
+
+Auto Review
+= Revis. auto
+
+Beep
+= Bip
+
+Blinking Highlights
+= Alte luci lampeggianti
+
+Burst Shot Setting
+= Impost. scatto raffica
+
+Card Format
+= Formatta scheda
+
+Card/File
+= Scheda/file
+
+Clock Set
+= Imp. orol.
+
+Color Space
+= Spazio colore
+
+Constant Preview
+= Antepr. costante
+
+Continuous AF
+= AF cont.
+
+Delete Confirmation
+= Conferma eliminaz.
+
+Dial Set.
+= Selettore impostato
+
+Diffraction Compensation
+= Comp. diffr.
+
+Expo.Meter
+= Mis. espos.
+
+Exposure Comp. Reset
+= Azzer. Comp. Espos.
+
+Exposure Mode
+= Mod. esposiz.
+
+Extended ISO
+= ISO esteso
+
+Eye Sensor
+= Sensore occhi
+
+File Number Reset
+= Azzera num. file
+
+Filter Settings
+= Impostazioni filtro
+
+Firmware Version
+= Version disp.
+
+Flash Setting
+= Impostazioni flash
+
+Flicker Decrease (Video)
+= Riduzione sfarfal. (Video)
+
+Fn Button Set
+= Impostazione tasto Fn
+
+Focus Mode
+= Modalit\303\240 fuoco
+
+Focus Peaking
+= Peaking Fuoco
+
+Focus/Shutter Priority
+= Focus/Priorit\303\240 scatto
+
+HDMI Connection
+= Collegamento HDMI
+
+Half-Press Shutter
+= Rilascio Mezzo Scatto
+
+Histogram
+= Istogramma
+
+ISO Increments
+= Incrementi ISO
+
+ISO Sensitivity (photo)
+= Sensibilit\303\240 ISO (foto)
+
+Image Stabilizer
+= Stabilizz. immagine
+
+Lens / Others
+= Obiettivo/Altro
+
+Level Gauge Adjust.
+= Regolazione ind. liv.
+
+Live Cropping
+= Ritaglio Live
+
+MF Assist
+= Assist. MF
+
+MF Guide
+= Guida MF
+
+Menu Background
+= Colore sfondo menu
+
+Menu Information
+= Informazioni menu
+
+Menu Resume
+= Ripristino menu
+
+Metering Mode
+= Mod. esposim.
+
+Monitor / Display
+= Monitor/Display
+
+Monitor / Display (Photo)
+= Monitor/Display (Foto)
+
+Monitor / Display (Video)
+= Monitor/Display (Video)
+
+Monitor Backlight
+= Retroilluminaz. monitor
+
+Monitor Frame Rate
+= Frequenza fotogr. monitor
+
+Monitor Settings
+= Impostazioni monitor
+
+Monochrome Live View
+= Live View Monocrom.
+
+Photo Grid Line
+= Linee Griglia Foto
+
+Photo Style
+= Stile foto
+
+Picture Mode in Rec.
+= Mod. foto in reg.
+
+Picture Quality
+= Qualit\303\240 dell'immagine
+
+Picture Size
+= Dim. immag.
+
+Picture Sort
+= Classificaz. immagini
+
+Pinpoint AF Setting
+= Imp. AF preciso
+
+Pixel Refresh
+= Pixel refresh
+
+Power Save Mode
+= Modo di risparmio energia
+
+Power Zoom Lens
+= Obiettivo zoom motorizzato
+
+Protect
+= Proteggi
+
+Q.MENU Settings
+= Impostazioni Q.MENU
+
+Quick AF
+= AF rapido
+
+RAW Processing
+= Elaborazione RAW
+
+Rating
+= Classificazione
+
+Rec Quality
+= Qualit\303\240 reg.
+
+Rec. File Format
+= Formato file registrazione
+
+Red-Eye Removal
+= Rimozione occhi rossi
+
+Reset
+= Azzera
+
+Resize
+= Mod. dim.
+
+Rotate
+= Ruota
+
+Rotate Disp.
+= Ruota imm.
+
+Save to Custom Mode
+= Salva su Modalit\303\240 person.
+
+Self Timer
+= Autoscatto
+
+Sensor Cleaning
+= Pul. sensore
+
+Shutter AF
+= AF puls.scatto
+
+Shutter Delay
+= Ritardo otturatore
+
+Silent Mode
+= Modalit\303\240 silenziosa
+
+Slide Show
+= Presentaz.
+
+Sound Rec Level Adj.
+= Regol. livello reg. audio
+
+Sound Rec Level Disp.
+= Disp. Livello reg. audio
+
+Stop Motion Video
+= Video Stop Motion
+
+Time Lapse Video
+= Video Time Lapse
+
+Time Lapse/Animation
+= Time Lapse/Animaz.
+
+Time Zone
+= Fuso orario
+
+Touch Settings
+= Impost. touch
+
+Video Divide
+= Dividi film.
+
+Viewfinder Settings
+= Impostazioni mirino
+
+Vignetting Comp.
+= Compen. vignett.
+
+Wind Cut
+= Taglio vento
+
+Wind Noise Canceller
+= Annull rumore vento
+
+i.Dynamic Range
+= Intervallo i.Dinamico
+
+# rc1: webcam HUD row, webcam status, hidden quality messages
+
+Streams the camera picture over USB to the GX80 Webcam app on the PC
+= Invia l'immagine della fotocamera via USB all'app GX80 Webcam sul PC
+
+Webcam: camera HUD (experimental)
+= Webcam: HUD fotocamera (sperimentale)
+
+Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
+= Aggiunge le informazioni a schermo HDMI della fotocamera all'immagine della webcam. Sperimentale: può fermare lo stream dopo alcuni secondi. Senza HUD è la modalità stabile
+
+Hidden quality: camera quality checks not as expected, not applied
+= Qualità nascosta: controlli qualità della fotocamera inattesi, non applicata
+
+Hidden quality selected (camera setter)
+= Qualità nascosta selezionata (impostazione fotocamera)
+
+Hidden quality: camera UI task not reachable
+= Qualità nascosta: task interfaccia fotocamera non raggiungibile
+
+USB webcam on
+= Webcam USB attiva
+
+Photo Styles
+= Stili foto
+
+Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file
+= Non è grana di pellicola: meno riduzione del rumore e più dettaglio, così si vede il rumore proprio del sensore (più forte ad ISO alti). Discreto sul monitor: valutalo sul file
+
+4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start
+= Modalità 4K incl. 4K 24p e open gate: obiettivo dell'encoder aumentato; serve una scheda V60+. Sperimentale: può fermare o bloccare la registrazione (allora scegli Fotocamera o togli la batteria). Fotocamera a ogni avvio
+
+Film WB
+= WB pellicola
+
+Apply each film's characteristic white balance shift (warmth / tint) before the LUT so Auto WB does not cancel it
+= Applica il bilanciamento del bianco caratteristico di ogni pellicola (calore / tinta) prima della LUT, così l'Auto WB non lo annulla
+
+WB warmth
+= Calore WB
+
+Amber (+) or blue (-) white balance shift before the film LUT. Peek (DISP.) to tune live
+= Spostamento del bianco verso ambra (+) o blu (-) prima della LUT. Premi DISP. per regolare dal vivo
+
+WB tint
+= Tinta WB
+
+Green (+) or magenta (-) white balance shift before the film LUT
+= Spostamento del bianco verso verde (+) o magenta (-) prima della LUT

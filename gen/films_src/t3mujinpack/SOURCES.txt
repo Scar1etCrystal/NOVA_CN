@@ -1,0 +1,9 @@
+t3mujinpack - film emulation styles for darktable. MIT License, Copyright (c) 2017 Joao Almeida (LICENSE.txt).
+Repository: https://github.com/t3mujinpack/t3mujinpack (formerly github.com/t3mujin/t3mujinpack), downloaded 2026-11-19, unmodified.
+Used by NOVA (gen/t3mujin.py, gen/mkluts.py T3M):
+  t3mujinpack - Color Negative_Kodak Gold 200.dtstyle      master (last change e1f46988, 2025-01-26)  -> pack record "Gold 200"
+  t3mujinpack - Color Negative_Kodak Ultra Max 400.dtstyle master                                      -> "UltraMax 400"
+  t3mujinpack - Color Negative_CineStill 800T.dtstyle      master (2aa20a0a, 2024-12-21)              -> "CineStill 800T"
+  t3mujinpack - Color Negative_CineStill 50D.dtstyle       master                                      -> "CineStill 50D"
+Validation only (gen/t3mujin.py main): the pack's HaldCLUTs haldcluts/... Kodak Gold 200.png / Kodak Ultra Max 400.png
+(exported by the author with darktable-cli at commit a93c580a, 2023-06-24) and the styles as of that commit (@a93c580a).

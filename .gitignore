@@ -1,0 +1,29 @@
+# Build outputs and temporary artifacts
+out/
+tmp/
+tmp.*/
+_b44/
+tools/port13/cache/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Compiler / linker artifacts
+*.o
+*.elf
+*.sym
+*.map
+*.bin
+*.BIN
+
+# Decrypted Panasonic firmware images (user-supplied locally, never commit)
+decrypted_*/
+
+# Backups and scratch files
+*.bak*
+seg.*
+_r.*
+_u.*
+_v.*

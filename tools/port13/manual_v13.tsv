@@ -1,0 +1,4 @@
+# v1.2 address	v1.3 address	evidence (hand-verified by disassembling both images, 20 Nov 2026)
+0x3180f0	0x3181c4	settings block validity check (FW_U_VALID): v13 0x3181c4 is instruction-for-instruction identical (17 insns, push..pop) except 'ldr r4,[pc,#0x26c]' -> '[pc,#0x27c]' (its literal pool moved +0x10 because the stub at v12 0x3181c6 grew); the pooled value (signature table) relocates normally
+0x3181d0	0x3182b4	emu.py flash-save hook: v12 0x3181d0 'ldr r0,[pc]; push {r4,lr}; bl 0x3180f0; ...; b.w 0x324b4e' == v13 0x3182b4 (bl 0x3181c4, b.w 0x324c2e)
+0x3181e8	0x3182cc	emu.py flash-save hook: v12 0x3181e8 (power-off save: bl 0xd890c, bl 0x3180f0, [0x426] copy, settings_save x3) == v13 0x3182cc

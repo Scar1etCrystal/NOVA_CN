@@ -1,0 +1,29 @@
+# Characters the camera's own text can put on screen.
+#
+# The S9 menu shows some rows with the firmware's own title instead of a translated one: src/s9menu.c
+# row_label() only consults tr() when row.match != 2, and nm_title() returns the title in the *camera's*
+# language. On a body set to Chinese that title is Panasonic's Chinese ("智能HDR", "智能手持夜景拍摄",
+# "突出显示", "智能分辨率", "个人识别"), so the glyph pack has to be able to draw it even though no
+# entry in zh.txt uses those characters -- otherwise they come out as "?".
+#
+# Provenance: measured on the camera, not guessed. cn/src/cn.c has a one-shot diagnostic (cn_dump_text):
+# when a://CNBITS.BIN is absent it takes a bitmap of every UTF-16 unit in the UI text block the firmware
+# builds at 0x051dcd00..0x05204d00 and writes it to the card, 8192 bytes, one bit per BMP code point.
+# That block is the *only* source: the same strings are not in any decrypted image we can read offline
+# (postboot5 carries just the <title> resource, which covers scene modes and presets and nothing else).
+#
+# Measured 2026-12-05 on GX7MK2 v1.3, menu language Chinese: the block uses 835 distinct Han characters,
+# 324 of which no zh.txt entry uses -- those are the ones below. zh.txt contributes 602, so the pack is
+# 926 characters. Traditional Chinese and Japanese are *not* included: they are only reachable with the
+# camera set to those languages, and this add-on is 简体中文.
+#
+# Regenerate after a firmware or language change: delete a://CNBITS.BIN, boot the camera once with the
+# Chinese add-on installed, then re-run this extraction over the bitmap.
+
+专世业丰乐乡事云些产享介他令份伙伴伸余佳供侦侧便修倒候倾健储儿元充兼决况冷冻初刻剧剩剪副勿匀包匹
+卉南却卷历去参发受另史吗听吸吹周味品商善喜嘴四因国圈地址均坐垂基境墨声备夏夕够太夹始姓婴孩宝宠室
+家容密将尘尽局山岁差巴布帘年庭康建弃弧弱循志怀总恒您惑想愁戏户扇手才扬技投抖报拉括拿振捉捕据捷探
+插搜摆摇故敏散斑斜旅易星晚晰晴智月服朗木末术朴杂杆极枪柄柔树核根械棕欢殊母氛泛活派浅济浪淡渐源漂
+演漫激灵灿炫烂烈热爱物独玩甜瘦登监眠睛睡知碰神离穷突窄竖站笑笔等筑筛简箭米粉糊系索纠纸终经络统维
+缆缓缩美群翻考者耗耳联聚肌肖育脚脸致航良花荐获落蔚虑虚蜂褐褪规觉警订议讯访证识诱诸谁象贝账赛起足
+踪轨轻较辨辽远述迹追逐途造遥遮避酷鉴针钥问阔防阳附障集霞靠额食饰驱鸣齐龄

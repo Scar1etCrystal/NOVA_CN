@@ -1,0 +1,957 @@
+# NOVA translation: Suomi
+# Finnish: PARTIAL (labels, choices, titles, short messages; help lines stay English) and NEEDS REVIEW by a native speaker.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code fi
+@name Suomi
+@status partial
+
+NOVA settings reset
+= NOVAn asetukset palautettu
+
+Custom tone
+= Oma sävykäyrä
+
+Camera default
+= Kameran oletus
+
+shadows
+= varjot
+
+highlights
+= kirkkaat
+
+My looks
+= Omat lookit
+
+Active
+= Käytössä
+
+Look off
+= Look pois
+
+Could not load LUT
+= LUTin lataus epäonnistui
+
+LUT off
+= LUT pois
+
+Off
+= Pois
+
+Live LUT library
+= Live LUT -kirjasto
+
+No look
+= Ei lookia
+
+Camera curves and colour
+= Kameran käyrät ja värit
+
+Look library
+= Look-kirjasto
+
+No LUT
+= Ei LUTia
+
+Switch the 3D LUT stage off
+= Kytke 3D-LUT-vaihe pois
+
+Contrast
+= Kontrasti
+
+Shadows
+= Varjot
+
+Highlights
+= Kirkkaat sävyt
+
+Midtones
+= Keskisävyt
+
+Black level
+= Mustan taso
+
+White level
+= Valkoisen taso
+
+Tone tuner
+= Sävysäädin
+
+Colour mixer
+= Värimikseri
+
+Reds
+= Punaiset
+
+Oranges / skin
+= Oranssit / iho
+
+Yellows
+= Keltaiset
+
+Greens
+= Vihreät
+
+Cyans
+= Syaanit
+
+Blues
+= Siniset
+
+Violets
+= Violetit
+
+Magentas
+= Magentat
+
+Hue per colour
+= Sävy värikohtaisesti
+
+No film variants
+= Ei filmimuunnelmia
+
+Only one scan
+= Vain yksi skannaus
+
+Canonical
+= Alkuperäinen
+
+Film default
+= Filmin oletus
+
+Low
+= Heikko
+
+Standard
+= Vakio
+
+High
+= Voimakas
+
+Lumix
+= Lumix
+
+Rough
+= Karkea
+
+Look
+= Look
+
+Live LUT
+= Live LUT
+
+Strength
+= Voimakkuus
+
+Film variant
+= Filmimuunnelma
+
+Grain and texture
+= Rae ja tekstuuri
+
+Grain (photos)
+= Rae (kuvat)
+
+Grain type
+= Raetyyppi
+
+Texture (video / live)
+= Tekstuuri (video / live)
+
+Options
+= Asetukset
+
+L.Monochrome D in Photo Style
+= L.Mustavalko D kuvatyyliin
+
+Look colour
+= Lookin värit
+
+Apply instantly
+= Käytä heti
+
+Cinelike D / V in Photo Style
+= Cinelike D / V kuvatyyliin
+
+Camera (100)
+= Kamera (100)
+
+Camera menu
+= Kameran valikko
+
+24.00p (crop)
+= 24.00p (rajaus)
+
+23.98p full width
+= 23.98p täysi leveys
+
+24.00p full width
+= 24.00p täysi leveys
+
+Remove 29:59 limit
+= Poista 29:59-raja
+
+Hidden quality
+= Piilotettu laatu
+
+4K bitrate (experimental)
+= 4K-bittinopeus (kokeellinen)
+
+Open gate
+= Open gate
+
+4K 24p
+= 4K 24p
+
+Ultraviolet
+= Ultravioletti
+
+Synchro Scan
+= Synchro Scan
+
+Frequency
+= Taajuus
+
+Audio
+= Ääni
+
+Auto level control off
+= Automaattinen tasonsäätö pois
+
+Black
+= Musta
+
+90% (action)
+= 90 % (toiminta)
+
+80% (title)
+= 80 % (tekstit)
+
+Frame guide
+= Kuvasuhdekehys
+
+Outside the frame
+= Kehyksen ulkopuoli
+
+Safe area
+= Turva-alue
+
+Exposure comp. in M
+= Valotuksen korjaus M:ssä
+
+Stock
+= Alkuperäinen
+
+S9 colours
+= S9-värit
+
++ flat images
+= + tasaiset kuvakkeet
+
++ black background
+= + musta tausta
+
++ typeface
+= + kirjasin
+
+Full S9 (rows)
+= Täysi S9 (rivit)
+
+Lumix yellow
+= Lumix-keltainen
+
+Leica red
+= Leica-punainen
+
+Teal
+= Sinivihreä
+
+Mono
+= Mono
+
+Hold MENU
+= Pidä MENU pohjassa
+
+Hold DISP.
+= Pidä DISP. pohjassa
+
+Hold Fn1
+= Pidä Fn1 pohjassa
+
+Screen
+= Näyttö
+
+LED + Screen
+= LED + näyttö
+
+Yellow (S9)
+= Keltainen (S9)
+
+Amber
+= Meripihka
+
+Language
+= Kieli
+
+Menu style
+= Valikon tyyli
+
+S9 menu guide line
+= S9-valikon ohjerivi
+
+S9 selection colour
+= S9-valintaväri
+
+Accent colour
+= Korostusväri
+
+Open NOVA with
+= Avaa NOVA
+
+Status chip in live view
+= Tilamerkki live-näkymässä
+
+Start-up indicator
+= Käynnistyksen ilmaisin
+
+Touch control
+= Kosketusohjaus
+
+Camera UI
+= Kameran käyttöliittymä
+
+Camera menu theme
+= Kameran valikon teema
+
+Red frame while recording
+= Punainen kehys tallennettaessa
+
+Screenshot
+= Kuvakaappaus
+
+NOVA settings
+= NOVAn asetukset
+
+Reset NOVA settings
+= Palauta NOVAn asetukset
+
+USB webcam
+= USB-verkkokamera
+
+Firmware
+= Laiteohjelmisto
+
+Shutter count
+= Laukaisumäärä
+
+Looks
+= Lookit
+
+Video
+= Video
+
+Exposure
+= Valotus
+
+Focus
+= Tarkennus
+
+Overlays
+= Peittokuvat
+
+Interface
+= Käyttöliittymä
+
+Tools
+= Työkalut
+
+About
+= Tietoja
+
+None
+= Ei mitään
+
+AF point scope
+= AF-pisteen suurennus
+
+Night mode
+= Yötila
+
+WB: AWB
+= VT: AWB
+
+WB: Daylight
+= VT: Päivänvalo
+
+WB: Cloudy
+= VT: Pilvinen
+
+WB: Shade
+= VT: Varjo
+
+WB: Incandescent
+= VT: Hehkuvalo
+
+WB: Flash
+= VT: Salama
+
+WB: White set 1
+= VT: Valk. asetus 1
+
+WB: White set 2
+= VT: Valk. asetus 2
+
+WB: White set 3
+= VT: Valk. asetus 3
+
+WB: White set 4
+= VT: Valk. asetus 4
+
+WB: Colour temp.
+= VT: Värilämpötila
+
+Style: Standard
+= Tyyli: Vakio
+
+Style: Vivid
+= Tyyli: Värikäs
+
+Style: Natural
+= Tyyli: Luonnollinen
+
+Style: Monochrome
+= Tyyli: Mustavalko
+
+Style: L.Monochrome
+= Tyyli: L.Mustavalko
+
+Style: Scenery
+= Tyyli: Maisema
+
+Style: Portrait
+= Tyyli: Muotokuva
+
+Style: Custom
+= Tyyli: Oma
+
+Style: Cinelike D
+= Tyyli: Cinelike D
+
+Style: Cinelike V
+= Tyyli: Cinelike V
+
+Video record
+= Videotallennus
+
+Rec / playback switch
+= Tallennus / toisto
+
+Operation lock
+= Käyttölukitus
+
+Open NOVA
+= Avaa NOVA
+
+Night mode off
+= Yötila pois
+
+On
+= Päällä
+
+Set
+= Asetettu
+
+Not applied
+= Ei käytössä
+
+No button assigned
+= Painiketta ei määritetty
+
+Button map
+= Painikkeet
+
+no button
+= ei painiketta
+
+NOVA Fn B
+= NOVA Fn B
+
+NOVA Fn A
+= NOVA Fn A
+
+Multi metering
+= Monialuemittaus
+
+Centre weighted
+= Keskustaa painottava
+
+Spot
+= Piste
+
+Exposure offset adjust
+= Valotuksen siirron säätö
+
+Monitor in red
+= Näyttö punaisena
+
+Monitor level
+= Näytön taso
+
+LVF in red
+= LVF punaisena
+
+LVF level
+= LVF:n taso
+
+Brightness to red
+= Kirkkaus punaiseksi
+
+Camera (MF assist)
+= Kamera (MF-apu)
+
+Toggle
+= Vaihto
+
+Hold (Fn1 / Fn2)
+= Pito (Fn1 / Fn2)
+
+Camera setting
+= Kameran asetus
+
+Full
+= Täysi
+
+Magnification
+= Suurennus
+
+Button behaviour
+= Painikkeen toiminta
+
+Display
+= Näyttö
+
+Also in AFS without AF lock
+= Myös AFS ilman AF-lukitusta
+
+NOVA Fn A: button
+= NOVA Fn A: painike
+
+NOVA Fn A: function
+= NOVA Fn A: toiminto
+
+NOVA Fn B: button
+= NOVA Fn B: painike
+
+NOVA Fn B: function
+= NOVA Fn B: toiminto
+
+State
+= Tila
+
+Apply at start-up
+= Käytä käynnistettäessä
+
+Lock cursor keys
+= Lukitse nuolinäppäimet
+
+Lock dials
+= Lukitse valitsimet
+
+Lock DISP.
+= Lukitse DISP.
+
+WB / style while recording
+= VT / tyyli tallennettaessa
+
+NOVA Fn
+= NOVA Fn
+
+File OK
+= Tiedosto OK
+
+Include C1-C3 slots
+= Mukaan C1-C3-paikat
+
+Save to card
+= Tallenna kortille
+
+Check file
+= Tarkista tiedosto
+
+Delete file
+= Poista tiedosto
+
+Last result
+= Viimeisin tulos
+
+Camera settings
+= Kameran asetukset
+
+Auto ISO
+= Auto-ISO
+
+Min. shutter speed
+= Pisin suljinaika
+
+ISO Auto min. (photo)
+= Auto-ISO min. (kuva)
+
+ISO Auto max. (photo)
+= Auto-ISO maks. (kuva)
+
+ISO Auto max. (video)
+= Auto-ISO maks. (video)
+
+Save / restore camera settings
+= Tallenna / tarkista kameran asetukset
+
+Camera style
+= Kameran tyyli
+
+MY LOOKS
+= OMAT LOOKIT
+
+Film Simulation
+= Filmisimulaatio
+
+Exposure & Focus
+= Valotus ja tarkennus
+
+Fine-tune
+= Hienosäätö
+
+Opacity
+= Peittävyys
+
+Live LUT off
+= Live LUT pois
+
+Loaded
+= Ladattu
+
+Last section
+= Viimeinen osio
+
+First section
+= Ensimmäinen osio
+
+Open
+= Avaa
+
+Step
+= Askel
+
+Change
+= Muuta
+
+Choose
+= Valitse
+
+Run…
+= Suorita…
+
+Run
+= Suorita
+
+Select
+= Valitse
+
+Back
+= Takaisin
+
+Peek
+= Esikatselu
+
+No film
+= Ei filmiä
+
+Camera colour
+= Kameran värit
+
+Move
+= Siirrä
+
+Close
+= Sulje
+
+Card
+= Kortti
+
+Built-in
+= Sisäiset
+
+On the card
+= Kortilla
+
+Input base
+= Syötteen pohja
+
+Apply
+= Käytä
+
+Film
+= Filmi
+
+Shelf
+= Hylly
+
+Unload
+= Poista
+
+Load
+= Lataa
+
+Details
+= Tiedot
+
+Try live
+= Kokeile livenä
+
+Grain
+= Rae
+
+Punch
+= Iskevyys
+
+Colour
+= Väri
+
+Warmth
+= Lämpö
+
+Load film
+= Lataa filmi
+
+Use camera
+= Käytä kameraa
+
+Button
+= Painike
+
+Cancel
+= Peruuta
+
+Done
+= Valmis
+
+Yes, go ahead
+= Kyllä, jatka
+
+Real Time LUT
+= Reaaliaikainen LUT
+
+Add
+= Lisää
+
+Sorting
+= Lajittelu
+
+Delete
+= Poista
+
+Display from My Menu
+= Näytä Omasta valikosta
+
+Image Quality
+= Kuvan laatu
+
+Flash
+= Salama
+
+Others (Photo)
+= Muut (kuva)
+
+Image Format
+= Kuvamuoto
+
+Others (Video)
+= Muut (video)
+
+Focus/Shutter
+= Tarkennus/suljin
+
+Operation
+= Käyttö
+
+(Photo)
+= (Kuva)
+
+(Video)
+= (Video)
+
+Lens
+= Objektiivi
+
+Monitor
+= Näyttö
+
+IN/OUT
+= TULO/LÄHTÖ
+
+Setting
+= Asetus
+
+Playback Mode
+= Toistotila
+
+Process Image
+= Käsittele kuva
+
+Delete Info
+= Poista tiedot
+
+Edit Image
+= Muokkaa kuvaa
+
+Others
+= Muut
+
+Playback
+= Toisto
+
+Page 1
+= Sivu 1
+
+Page 2
+= Sivu 2
+
+Page 3
+= Sivu 3
+
+Edit My Menu
+= Muokkaa Omaa valikkoa
+
+Photo
+= Kuva
+
+Custom
+= Oma
+
+Setup
+= Asetukset
+
+My Menu
+= Oma valikko
+
+Play
+= Toisto
+
+Not available while recording
+= Ei käytettävissä tallennuksen aikana
+
+This item cannot be set in the current mode
+= Tätä kohdetta ei voi asettaa nykyisessä tilassa
+
+This function is not available
+= Tämä toiminto ei ole käytettävissä
+
+Registered in My Menu
+= Lisätty Omaan valikkoon
+
+Already registered
+= On jo lisätty
+
+Order changed
+= Järjestys muutettu
+
+Delete Item
+= Poista kohde
+
+Add to My Menu
+= Lisää Omaan valikkoon
+
+Help
+= Ohje
+
+Register
+= Lisää
+
+Enter
+= Avaa
+
+Yes
+= Kyllä
+
+No
+= Ei
+
+Delete All
+= Poista kaikki
+
+Drop here
+= Pudota tähän
+
+Select item
+= Valitse kohde
+
+Film loaded
+= Filmi ladattu
+
+Open gate off
+= Open gate pois
+
+Synchro Scan off
+= Synchro Scan pois
+
+Camera theme off
+= Kameran teema pois
+
+NOVA ready
+= NOVA valmis
+
+Tone
+= Sävy
+
+No limit
+= Ei rajaa
+
+starting
+= käynnistyy
+
+Saved
+= Tallennettu
+
+Up to date
+= Ajan tasalla
+
+Exposure aids
+= Valotusapu
+
+Negative colour
+= Värinegatiivi
+
+Negative new
+= Negatiivi, uusi
+
+Negative old
+= Negatiivi, vanha
+
+Colour slide
+= Väridia
+
+Print film
+= Vedosfilmi
+
+Instant
+= Pikafilmi
+
+Fuji X-Trans
+= Fuji X-Trans
+
+Black & white
+= Mustavalkoinen
+
+NOVA recipes
+= NOVA-reseptit
+
+My LUTs
+= Omat LUTit
+
+Auto (camera)
+= Auto (kamera)
+
+# rc1: webcam HUD row, webcam status, hidden quality messages
+
+Webcam: camera HUD (experimental)
+= Webcam: kameran HUD (kokeellinen)

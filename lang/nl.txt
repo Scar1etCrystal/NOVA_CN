@@ -1,0 +1,957 @@
+# NOVA translation: Nederlands
+# Dutch: PARTIAL (labels, choices, titles, short messages; help lines stay English) and NEEDS REVIEW by a native speaker. Camera terms follow the GX80's own Dutch menu where it has the concept.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code nl
+@name Nederlands
+@status partial
+
+NOVA settings reset
+= NOVA-instellingen teruggezet
+
+Custom tone
+= Eigen toonkromme
+
+Camera default
+= Camerastandaard
+
+shadows
+= schaduwen
+
+highlights
+= hoge lichten
+
+My looks
+= Mijn looks
+
+Active
+= Actief
+
+Look off
+= Look uit
+
+Could not load LUT
+= LUT kon niet worden geladen
+
+LUT off
+= LUT uit
+
+Off
+= Uit
+
+Live LUT library
+= Live LUT-bibliotheek
+
+No look
+= Geen look
+
+Camera curves and colour
+= Krommen en kleuren van de camera
+
+Look library
+= Look-bibliotheek
+
+No LUT
+= Geen LUT
+
+Switch the 3D LUT stage off
+= 3D-LUT-stap uitschakelen
+
+Contrast
+= Contrast
+
+Shadows
+= Schaduwen
+
+Highlights
+= Hoge lichten
+
+Midtones
+= Middentonen
+
+Black level
+= Zwartniveau
+
+White level
+= Witniveau
+
+Tone tuner
+= Toonregeling
+
+Colour mixer
+= Kleurmixer
+
+Reds
+= Roden
+
+Oranges / skin
+= Oranjes / huid
+
+Yellows
+= Gelen
+
+Greens
+= Groenen
+
+Cyans
+= Cyaantinten
+
+Blues
+= Blauwen
+
+Violets
+= Violetten
+
+Magentas
+= Magenta's
+
+Hue per colour
+= Tint per kleur
+
+No film variants
+= Geen filmvarianten
+
+Only one scan
+= Maar één scan
+
+Canonical
+= Origineel
+
+Film default
+= Filmstandaard
+
+Low
+= Laag
+
+Standard
+= Standaard
+
+High
+= Hoog
+
+Lumix
+= Lumix
+
+Rough
+= Grof
+
+Look
+= Look
+
+Live LUT
+= Live LUT
+
+Strength
+= Sterkte
+
+Film variant
+= Filmvariant
+
+Grain and texture
+= Korrel en textuur
+
+Grain (photos)
+= Korrel (foto's)
+
+Grain type
+= Korreltype
+
+Texture (video / live)
+= Textuur (video / live)
+
+Options
+= Opties
+
+L.Monochrome D in Photo Style
+= L.Zwart-wit D in Fotostijl
+
+Look colour
+= Look-kleuren
+
+Apply instantly
+= Direct toepassen
+
+Cinelike D / V in Photo Style
+= Cinelike D / V in Fotostijl
+
+Camera (100)
+= Camera (100)
+
+Camera menu
+= Cameramenu
+
+24.00p (crop)
+= 24.00p (uitsnede)
+
+23.98p full width
+= 23.98p volle breedte
+
+24.00p full width
+= 24.00p volle breedte
+
+Remove 29:59 limit
+= 29:59-limiet opheffen
+
+Hidden quality
+= Verborgen kwaliteit
+
+4K bitrate (experimental)
+= 4K-bitrate (experimenteel)
+
+Open gate
+= Open gate
+
+4K 24p
+= 4K 24p
+
+Ultraviolet
+= Ultraviolet
+
+Synchro Scan
+= Synchro Scan
+
+Frequency
+= Frequentie
+
+Audio
+= Audio
+
+Auto level control off
+= Automatische niveauregeling uit
+
+Black
+= Zwart
+
+90% (action)
+= 90% (actie)
+
+80% (title)
+= 80% (titels)
+
+Frame guide
+= Kaderhulplijnen
+
+Outside the frame
+= Buiten het kader
+
+Safe area
+= Veilige zone
+
+Exposure comp. in M
+= Belichtingscorr. in M
+
+Stock
+= Origineel
+
+S9 colours
+= S9-kleuren
+
++ flat images
+= + vlakke afbeeldingen
+
++ black background
+= + zwarte achtergrond
+
++ typeface
+= + lettertype
+
+Full S9 (rows)
+= Volledig S9 (rijen)
+
+Lumix yellow
+= Lumix-geel
+
+Leica red
+= Leica-rood
+
+Teal
+= Petrol
+
+Mono
+= Mono
+
+Hold MENU
+= MENU ingedrukt houden
+
+Hold DISP.
+= DISP. ingedrukt houden
+
+Hold Fn1
+= Fn1 ingedrukt houden
+
+Screen
+= Scherm
+
+LED + Screen
+= LED + scherm
+
+Yellow (S9)
+= Geel (S9)
+
+Amber
+= Amber
+
+Language
+= Taal
+
+Menu style
+= Menustijl
+
+S9 menu guide line
+= Hulpregel S9-menu
+
+S9 selection colour
+= Selectiekleur S9
+
+Accent colour
+= Accentkleur
+
+Open NOVA with
+= NOVA openen met
+
+Status chip in live view
+= Statuslabel in live view
+
+Start-up indicator
+= Startindicator
+
+Touch control
+= Aanraakbediening
+
+Camera UI
+= Camera-interface
+
+Camera menu theme
+= Thema cameramenu
+
+Red frame while recording
+= Rood kader bij opname
+
+Screenshot
+= Schermafbeelding
+
+NOVA settings
+= NOVA-instellingen
+
+Reset NOVA settings
+= NOVA-instellingen terugzetten
+
+USB webcam
+= USB-webcam
+
+Firmware
+= Firmware
+
+Shutter count
+= Aantal opnamen
+
+Looks
+= Looks
+
+Video
+= Video
+
+Exposure
+= Belichting
+
+Focus
+= Focus
+
+Overlays
+= Overlays
+
+Interface
+= Interface
+
+Tools
+= Gereedschap
+
+About
+= Over
+
+None
+= Geen
+
+AF point scope
+= AF-puntvergroting
+
+Night mode
+= Nachtmodus
+
+WB: AWB
+= WB: AWB
+
+WB: Daylight
+= WB: Daglicht
+
+WB: Cloudy
+= WB: Bewolkt
+
+WB: Shade
+= WB: Schaduw
+
+WB: Incandescent
+= WB: Halogeen
+
+WB: Flash
+= WB: Flitser
+
+WB: White set 1
+= WB: Witinst. 1
+
+WB: White set 2
+= WB: Witinst. 2
+
+WB: White set 3
+= WB: Witinst. 3
+
+WB: White set 4
+= WB: Witinst. 4
+
+WB: Colour temp.
+= WB: Kleurtemp.
+
+Style: Standard
+= Stijl: Standaard
+
+Style: Vivid
+= Stijl: Levendig
+
+Style: Natural
+= Stijl: Natuurlijk
+
+Style: Monochrome
+= Stijl: Zwart-wit
+
+Style: L.Monochrome
+= Stijl: L.Zwart-wit
+
+Style: Scenery
+= Stijl: Landschap
+
+Style: Portrait
+= Stijl: Portret
+
+Style: Custom
+= Stijl: Aangepast
+
+Style: Cinelike D
+= Stijl: Cinelike D
+
+Style: Cinelike V
+= Stijl: Cinelike V
+
+Video record
+= Video-opname
+
+Rec / playback switch
+= Opnemen / afspelen
+
+Operation lock
+= Bedieningsvergrendeling
+
+Open NOVA
+= NOVA openen
+
+Night mode off
+= Nachtmodus uit
+
+On
+= Aan
+
+Set
+= Ingesteld
+
+Not applied
+= Niet toegepast
+
+No button assigned
+= Geen knop toegewezen
+
+Button map
+= Knoppen
+
+no button
+= geen knop
+
+NOVA Fn B
+= NOVA Fn B
+
+NOVA Fn A
+= NOVA Fn A
+
+Multi metering
+= Multimeting
+
+Centre weighted
+= Centrum
+
+Spot
+= Spot
+
+Exposure offset adjust
+= Belichtingscorrectie aanpassen
+
+Monitor in red
+= Monitor in rood
+
+Monitor level
+= Monitorniveau
+
+LVF in red
+= LVF in rood
+
+LVF level
+= LVF-niveau
+
+Brightness to red
+= Helderheid naar rood
+
+Camera (MF assist)
+= Camera (MF-hulp)
+
+Toggle
+= Wisselen
+
+Hold (Fn1 / Fn2)
+= Ingedrukt houden (Fn1 / Fn2)
+
+Camera setting
+= Camera-instelling
+
+Full
+= Volledig
+
+Magnification
+= Vergroting
+
+Button behaviour
+= Knopgedrag
+
+Display
+= Weergave
+
+Also in AFS without AF lock
+= Ook in AFS zonder AF-vergrendeling
+
+NOVA Fn A: button
+= NOVA Fn A: knop
+
+NOVA Fn A: function
+= NOVA Fn A: functie
+
+NOVA Fn B: button
+= NOVA Fn B: knop
+
+NOVA Fn B: function
+= NOVA Fn B: functie
+
+State
+= Status
+
+Apply at start-up
+= Bij het starten toepassen
+
+Lock cursor keys
+= Cursortoetsen vergrendelen
+
+Lock dials
+= Draaiknoppen vergrendelen
+
+Lock DISP.
+= DISP. vergrendelen
+
+WB / style while recording
+= WB / stijl tijdens opname
+
+NOVA Fn
+= NOVA Fn
+
+File OK
+= Bestand OK
+
+Include C1-C3 slots
+= Geheugens C1-C3 meenemen
+
+Save to card
+= Opslaan op kaart
+
+Check file
+= Bestand controleren
+
+Delete file
+= Bestand wissen
+
+Last result
+= Laatste resultaat
+
+Camera settings
+= Camera-instellingen
+
+Auto ISO
+= Auto-ISO
+
+Min. shutter speed
+= Min. sluitertijd
+
+ISO Auto min. (photo)
+= Auto-ISO min. (foto)
+
+ISO Auto max. (photo)
+= Auto-ISO max. (foto)
+
+ISO Auto max. (video)
+= Auto-ISO max. (video)
+
+Save / restore camera settings
+= Camera-instellingen opslaan / controleren
+
+Camera style
+= Camerastijl
+
+MY LOOKS
+= MIJN LOOKS
+
+Film Simulation
+= Filmsimulatie
+
+Exposure & Focus
+= Belichting en focus
+
+Fine-tune
+= Fijnregeling
+
+Opacity
+= Dekking
+
+Live LUT off
+= Live LUT uit
+
+Loaded
+= Geladen
+
+Last section
+= Laatste sectie
+
+First section
+= Eerste sectie
+
+Open
+= Openen
+
+Step
+= Stap
+
+Change
+= Wijzigen
+
+Choose
+= Kiezen
+
+Run…
+= Uitvoeren…
+
+Run
+= Uitvoeren
+
+Select
+= Selecteren
+
+Back
+= Terug
+
+Peek
+= Voorbeeld
+
+No film
+= Geen film
+
+Camera colour
+= Camerakleuren
+
+Move
+= Verplaatsen
+
+Close
+= Sluiten
+
+Card
+= Kaart
+
+Built-in
+= Ingebouwd
+
+On the card
+= Op de kaart
+
+Input base
+= Invoerbasis
+
+Apply
+= Toepassen
+
+Film
+= Film
+
+Shelf
+= Plank
+
+Unload
+= Verwijderen
+
+Load
+= Laden
+
+Details
+= Details
+
+Try live
+= Live proberen
+
+Grain
+= Korrel
+
+Punch
+= Pit
+
+Colour
+= Kleur
+
+Warmth
+= Warmte
+
+Load film
+= Film laden
+
+Use camera
+= Camera gebruiken
+
+Button
+= Knop
+
+Cancel
+= Annuleren
+
+Done
+= Klaar
+
+Yes, go ahead
+= Ja, doorgaan
+
+Real Time LUT
+= Realtime-LUT
+
+Add
+= Toevoegen
+
+Sorting
+= Sorteren
+
+Delete
+= Wissen
+
+Display from My Menu
+= Weergave vanuit Mijn menu
+
+Image Quality
+= Beeldkwaliteit
+
+Flash
+= Flitser
+
+Others (Photo)
+= Overige (foto)
+
+Image Format
+= Beeldformaat
+
+Others (Video)
+= Overige (video)
+
+Focus/Shutter
+= Focus/sluiter
+
+Operation
+= Bediening
+
+(Photo)
+= (Foto)
+
+(Video)
+= (Video)
+
+Lens
+= Lens
+
+Monitor
+= Monitor
+
+IN/OUT
+= IN/UIT
+
+Setting
+= Instelling
+
+Playback Mode
+= Afspeelmodus
+
+Process Image
+= Beeld bewerken
+
+Delete Info
+= Info wissen
+
+Edit Image
+= Beeld bewerken
+
+Others
+= Overige
+
+Playback
+= Afspelen
+
+Page 1
+= Pagina 1
+
+Page 2
+= Pagina 2
+
+Page 3
+= Pagina 3
+
+Edit My Menu
+= Mijn menu bewerken
+
+Photo
+= Foto
+
+Custom
+= Voorkeuze
+
+Setup
+= Set-up
+
+My Menu
+= Mijn menu
+
+Play
+= Afspelen
+
+Not available while recording
+= Niet beschikbaar tijdens opname
+
+This item cannot be set in the current mode
+= Dit item kan in de huidige modus niet worden ingesteld
+
+This function is not available
+= Deze functie is niet beschikbaar
+
+Registered in My Menu
+= Toegevoegd aan Mijn menu
+
+Already registered
+= Al toegevoegd
+
+Order changed
+= Volgorde gewijzigd
+
+Delete Item
+= Item wissen
+
+Add to My Menu
+= Toevoegen aan Mijn menu
+
+Help
+= Help
+
+Register
+= Toevoegen
+
+Enter
+= Openen
+
+Yes
+= Ja
+
+No
+= Nee
+
+Delete All
+= Alles wissen
+
+Drop here
+= Hier neerzetten
+
+Select item
+= Item kiezen
+
+Film loaded
+= Film geladen
+
+Open gate off
+= Open gate uit
+
+Synchro Scan off
+= Synchro Scan uit
+
+Camera theme off
+= Camerathema uit
+
+NOVA ready
+= NOVA klaar
+
+Tone
+= Toon
+
+No limit
+= Geen limiet
+
+starting
+= start
+
+Saved
+= Opgeslagen
+
+Up to date
+= Actueel
+
+Exposure aids
+= Belichtingshulp
+
+Negative colour
+= Kleurennegatief
+
+Negative new
+= Negatief nieuw
+
+Negative old
+= Negatief oud
+
+Colour slide
+= Kleurendia
+
+Print film
+= Afdrukfilm
+
+Instant
+= Instant
+
+Fuji X-Trans
+= Fuji X-Trans
+
+Black & white
+= Zwart-wit
+
+NOVA recipes
+= NOVA-recepten
+
+My LUTs
+= Mijn LUT's
+
+Auto (camera)
+= Auto (camera)
+
+# rc1: webcam HUD row, webcam status, hidden quality messages
+
+Webcam: camera HUD (experimental)
+= Webcam: camera-HUD (experimenteel)

@@ -1,0 +1,957 @@
+# NOVA translation: Polski
+# Polish: PARTIAL (labels, choices, titles, short messages; help lines stay English) and NEEDS REVIEW by a native speaker. Camera terms follow the GX80's own Polish menu where it has the concept.
+# Format: the English line exactly as in lang/en.txt, then "= translation" ("=? " = uncertain). Untranslated lines fall
+# back to English. Build: python3 gen/mklang.py (writes out/NOVALANG.BIN).
+@code pl
+@name Polski
+@status partial
+
+NOVA settings reset
+= Ustawienia NOVA zresetowane
+
+Custom tone
+= Własna krzywa
+
+Camera default
+= Domyślne aparatu
+
+shadows
+= cienie
+
+highlights
+= światła
+
+My looks
+= Moje looki
+
+Active
+= Aktywny
+
+Look off
+= Look wył.
+
+Could not load LUT
+= Nie można wczytać LUT
+
+LUT off
+= LUT wył.
+
+Off
+= Wył.
+
+Live LUT library
+= Biblioteka Live LUT
+
+No look
+= Bez looku
+
+Camera curves and colour
+= Krzywe i kolory aparatu
+
+Look library
+= Biblioteka looków
+
+No LUT
+= Bez LUT
+
+Switch the 3D LUT stage off
+= Wyłącz etap LUT 3D
+
+Contrast
+= Kontrast
+
+Shadows
+= Cienie
+
+Highlights
+= Światła
+
+Midtones
+= Półcienie
+
+Black level
+= Poziom czerni
+
+White level
+= Poziom bieli
+
+Tone tuner
+= Regulacja tonów
+
+Colour mixer
+= Mikser kolorów
+
+Reds
+= Czerwienie
+
+Oranges / skin
+= Pomarańcze / skóra
+
+Yellows
+= Żółcie
+
+Greens
+= Zielenie
+
+Cyans
+= Cyjany
+
+Blues
+= Błękity
+
+Violets
+= Fiolety
+
+Magentas
+= Magenty
+
+Hue per colour
+= Odcień według koloru
+
+No film variants
+= Brak wariantów filmu
+
+Only one scan
+= Tylko jeden skan
+
+Canonical
+= Oryginał
+
+Film default
+= Domyślne filmu
+
+Low
+= Słabe
+
+Standard
+= Standard
+
+High
+= Mocne
+
+Lumix
+= Lumix
+
+Rough
+= Szorstkie
+
+Look
+= Look
+
+Live LUT
+= Live LUT
+
+Strength
+= Intensywność
+
+Film variant
+= Wariant filmu
+
+Grain and texture
+= Ziarno i tekstura
+
+Grain (photos)
+= Ziarno (zdjęcia)
+
+Grain type
+= Rodzaj ziarna
+
+Texture (video / live)
+= Tekstura (film / podgląd)
+
+Options
+= Opcje
+
+L.Monochrome D in Photo Style
+= L.Monochromat. D w Styl. zdj.
+
+Look colour
+= Kolory looku
+
+Apply instantly
+= Stosuj od razu
+
+Cinelike D / V in Photo Style
+= Cinelike D / V w Styl. zdj.
+
+Camera (100)
+= Aparat (100)
+
+Camera menu
+= Menu aparatu
+
+24.00p (crop)
+= 24.00p (kadr)
+
+23.98p full width
+= 23.98p pełna szerokość
+
+24.00p full width
+= 24.00p pełna szerokość
+
+Remove 29:59 limit
+= Usuń limit 29:59
+
+Hidden quality
+= Ukryta jakość
+
+4K bitrate (experimental)
+= Przepływność 4K (eksperym.)
+
+Open gate
+= Open gate
+
+4K 24p
+= 4K 24p
+
+Ultraviolet
+= Ultrafiolet
+
+Synchro Scan
+= Synchro Scan
+
+Frequency
+= Częstotliwość
+
+Audio
+= Dźwięk
+
+Auto level control off
+= Automatyczny poziom wył.
+
+Black
+= Czarny
+
+90% (action)
+= 90% (akcja)
+
+80% (title)
+= 80% (napisy)
+
+Frame guide
+= Ramka kadru
+
+Outside the frame
+= Poza ramką
+
+Safe area
+= Obszar bezpieczny
+
+Exposure comp. in M
+= Kompensacja ekspoz. w M
+
+Stock
+= Oryginalny
+
+S9 colours
+= Kolory S9
+
++ flat images
+= + płaskie ikony
+
++ black background
+= + czarne tło
+
++ typeface
+= + krój pisma
+
+Full S9 (rows)
+= Pełne S9 (wiersze)
+
+Lumix yellow
+= Żółty Lumix
+
+Leica red
+= Czerwony Leica
+
+Teal
+= Morski
+
+Mono
+= Mono
+
+Hold MENU
+= Przytrzymaj MENU
+
+Hold DISP.
+= Przytrzymaj DISP.
+
+Hold Fn1
+= Przytrzymaj Fn1
+
+Screen
+= Ekran
+
+LED + Screen
+= LED + ekran
+
+Yellow (S9)
+= Żółty (S9)
+
+Amber
+= Bursztynowy
+
+Language
+= Język
+
+Menu style
+= Styl menu
+
+S9 menu guide line
+= Linia pomocy menu S9
+
+S9 selection colour
+= Kolor zaznaczenia S9
+
+Accent colour
+= Kolor akcentu
+
+Open NOVA with
+= Otwieraj NOVA
+
+Status chip in live view
+= Znacznik stanu
+
+Start-up indicator
+= Wskaźnik startu
+
+Touch control
+= Sterowanie dotykiem
+
+Camera UI
+= Interfejs aparatu
+
+Camera menu theme
+= Motyw menu aparatu
+
+Red frame while recording
+= Czerwona ramka przy nagrywaniu
+
+Screenshot
+= Zrzut ekranu
+
+NOVA settings
+= Ustawienia NOVA
+
+Reset NOVA settings
+= Resetuj ustawienia NOVA
+
+USB webcam
+= Kamera internetowa USB
+
+Firmware
+= Oprogramowanie
+
+Shutter count
+= Liczba zdjęć
+
+Looks
+= Looki
+
+Video
+= Film
+
+Exposure
+= Ekspozycja
+
+Focus
+= Ostrość
+
+Overlays
+= Nakładki
+
+Interface
+= Interfejs
+
+Tools
+= Narzędzia
+
+About
+= Informacje
+
+None
+= Brak
+
+AF point scope
+= Lupa punktu AF
+
+Night mode
+= Tryb nocny
+
+WB: AWB
+= BB: AWB
+
+WB: Daylight
+= BB: Światło dzienne
+
+WB: Cloudy
+= BB: Pochmurno
+
+WB: Shade
+= BB: Zacienienie
+
+WB: Incandescent
+= BB: Światło żarówek
+
+WB: Flash
+= BB: Lampa błysk.
+
+WB: White set 1
+= BB: Ust. bieli 1
+
+WB: White set 2
+= BB: Ust. bieli 2
+
+WB: White set 3
+= BB: Ust. bieli 3
+
+WB: White set 4
+= BB: Ust. bieli 4
+
+WB: Colour temp.
+= BB: Temp. barwowa
+
+Style: Standard
+= Styl: Standard
+
+Style: Vivid
+= Styl: Żywe barwy
+
+Style: Natural
+= Styl: Naturalny
+
+Style: Monochrome
+= Styl: Monochromat.
+
+Style: L.Monochrome
+= Styl: L.Monochromat.
+
+Style: Scenery
+= Styl: Krajobraz
+
+Style: Portrait
+= Styl: Portret
+
+Style: Custom
+= Styl: Własny
+
+Style: Cinelike D
+= Styl: Cinelike D
+
+Style: Cinelike V
+= Styl: Cinelike V
+
+Video record
+= Nagrywanie filmu
+
+Rec / playback switch
+= Nagrywanie / odtwarzanie
+
+Operation lock
+= Blokada sterowania
+
+Open NOVA
+= Otwórz NOVA
+
+Night mode off
+= Tryb nocny wył.
+
+On
+= Wł.
+
+Set
+= Ustawiono
+
+Not applied
+= Nie zastosowano
+
+No button assigned
+= Nie przypisano przycisku
+
+Button map
+= Przyciski
+
+no button
+= brak przycisku
+
+NOVA Fn B
+= NOVA Fn B
+
+NOVA Fn A
+= NOVA Fn A
+
+Multi metering
+= Pomiar wielopunktowy
+
+Centre weighted
+= Centralnie ważony
+
+Spot
+= Punktowy
+
+Exposure offset adjust
+= Korekta ekspozycji
+
+Monitor in red
+= Wyświetlacz na czerwono
+
+Monitor level
+= Poziom wyświetlacza
+
+LVF in red
+= LVF na czerwono
+
+LVF level
+= Poziom LVF
+
+Brightness to red
+= Jasność na czerwono
+
+Camera (MF assist)
+= Aparat (Wspomaganie MF)
+
+Toggle
+= Przełączanie
+
+Hold (Fn1 / Fn2)
+= Przytrzymanie (Fn1 / Fn2)
+
+Camera setting
+= Ustawienie aparatu
+
+Full
+= Pełny
+
+Magnification
+= Powiększenie
+
+Button behaviour
+= Działanie przycisku
+
+Display
+= Wyświetlanie
+
+Also in AFS without AF lock
+= Także w AFS bez blokady AF
+
+NOVA Fn A: button
+= NOVA Fn A: przycisk
+
+NOVA Fn A: function
+= NOVA Fn A: funkcja
+
+NOVA Fn B: button
+= NOVA Fn B: przycisk
+
+NOVA Fn B: function
+= NOVA Fn B: funkcja
+
+State
+= Stan
+
+Apply at start-up
+= Stosuj przy starcie
+
+Lock cursor keys
+= Blokuj przyciski kursora
+
+Lock dials
+= Blokuj pokrętła
+
+Lock DISP.
+= Blokuj DISP.
+
+WB / style while recording
+= BB / styl podczas nagrywania
+
+NOVA Fn
+= NOVA Fn
+
+File OK
+= Plik OK
+
+Include C1-C3 slots
+= Uwzględnij pamięci C1-C3
+
+Save to card
+= Zapisz na karcie
+
+Check file
+= Sprawdź plik
+
+Delete file
+= Usuń plik
+
+Last result
+= Ostatni wynik
+
+Camera settings
+= Ustawienia aparatu
+
+Auto ISO
+= Auto ISO
+
+Min. shutter speed
+= Min. czas naświetlania
+
+ISO Auto min. (photo)
+= Auto ISO min. (zdjęcia)
+
+ISO Auto max. (photo)
+= Auto ISO maks. (zdjęcia)
+
+ISO Auto max. (video)
+= Auto ISO maks. (film)
+
+Save / restore camera settings
+= Zapisz / sprawdź ustawienia aparatu
+
+Camera style
+= Styl aparatu
+
+MY LOOKS
+= MOJE LOOKI
+
+Film Simulation
+= Symulacja filmu
+
+Exposure & Focus
+= Ekspozycja i ostrość
+
+Fine-tune
+= Dostrajanie
+
+Opacity
+= Krycie
+
+Live LUT off
+= Live LUT wył.
+
+Loaded
+= Wczytano
+
+Last section
+= Ostatnia sekcja
+
+First section
+= Pierwsza sekcja
+
+Open
+= Otwórz
+
+Step
+= Krok
+
+Change
+= Zmień
+
+Choose
+= Wybierz
+
+Run…
+= Uruchom…
+
+Run
+= Uruchom
+
+Select
+= Wybierz
+
+Back
+= Wstecz
+
+Peek
+= Podgląd
+
+No film
+= Bez filmu
+
+Camera colour
+= Kolory aparatu
+
+Move
+= Przesuń
+
+Close
+= Zamknij
+
+Card
+= Karta
+
+Built-in
+= Wbudowane
+
+On the card
+= Na karcie
+
+Input base
+= Baza wejścia
+
+Apply
+= Zastosuj
+
+Film
+= Film
+
+Shelf
+= Półka
+
+Unload
+= Zdejmij
+
+Load
+= Wczytaj
+
+Details
+= Szczegóły
+
+Try live
+= Wypróbuj na żywo
+
+Grain
+= Ziarno
+
+Punch
+= Wyrazistość
+
+Colour
+= Kolor
+
+Warmth
+= Ciepło
+
+Load film
+= Wczytaj film
+
+Use camera
+= Użyj aparatu
+
+Button
+= Przycisk
+
+Cancel
+= Anuluj
+
+Done
+= Gotowe
+
+Yes, go ahead
+= Tak, wykonaj
+
+Real Time LUT
+= LUT w czasie rzeczywistym
+
+Add
+= Dodaj
+
+Sorting
+= Sortowanie
+
+Delete
+= Usuń
+
+Display from My Menu
+= Wyświetlaj z Mojego menu
+
+Image Quality
+= Jakość obrazu
+
+Flash
+= Lampa błysk.
+
+Others (Photo)
+= Inne (zdjęcia)
+
+Image Format
+= Format obrazu
+
+Others (Video)
+= Inne (film)
+
+Focus/Shutter
+= Ostrość/migawka
+
+Operation
+= Obsługa
+
+(Photo)
+= (Zdjęcia)
+
+(Video)
+= (Film)
+
+Lens
+= Obiektyw
+
+Monitor
+= Wyświetlacz
+
+IN/OUT
+= WEJ./WYJ.
+
+Setting
+= Ustawienia
+
+Playback Mode
+= Tryb odtwarzania
+
+Process Image
+= Przetwórz obraz
+
+Delete Info
+= Usuń informacje
+
+Edit Image
+= Edycja obrazu
+
+Others
+= Inne
+
+Playback
+= Odtwarzanie
+
+Page 1
+= Strona 1
+
+Page 2
+= Strona 2
+
+Page 3
+= Strona 3
+
+Edit My Menu
+= Edytuj Moje menu
+
+Photo
+= Zdjęcia
+
+Custom
+= Własne
+
+Setup
+= Konfig.
+
+My Menu
+= Moje menu
+
+Play
+= Odtw.
+
+Not available while recording
+= Niedostępne podczas nagrywania
+
+This item cannot be set in the current mode
+= Tej pozycji nie można ustawić w bieżącym trybie
+
+This function is not available
+= Ta funkcja jest niedostępna
+
+Registered in My Menu
+= Dodano do Mojego menu
+
+Already registered
+= Już dodano
+
+Order changed
+= Zmieniono kolejność
+
+Delete Item
+= Usuń pozycję
+
+Add to My Menu
+= Dodaj do Mojego menu
+
+Help
+= Pomoc
+
+Register
+= Dodaj
+
+Enter
+= Wejdź
+
+Yes
+= Tak
+
+No
+= Nie
+
+Delete All
+= Usuń wszystko
+
+Drop here
+= Upuść tutaj
+
+Select item
+= Wybierz pozycję
+
+Film loaded
+= Wczytano film
+
+Open gate off
+= Open gate wył.
+
+Synchro Scan off
+= Synchro Scan wył.
+
+Camera theme off
+= Motyw aparatu wył.
+
+NOVA ready
+= NOVA gotowa
+
+Tone
+= Ton
+
+No limit
+= Bez limitu
+
+starting
+= start
+
+Saved
+= Zapisano
+
+Up to date
+= Aktualne
+
+Exposure aids
+= Pomoce ekspozycji
+
+Negative colour
+= Negatyw kolorowy
+
+Negative new
+= Negatyw nowy
+
+Negative old
+= Negatyw dawny
+
+Colour slide
+= Slajd kolorowy
+
+Print film
+= Film do kopii
+
+Instant
+= Natychmiastowy
+
+Fuji X-Trans
+= Fuji X-Trans
+
+Black & white
+= Czarno-biały
+
+NOVA recipes
+= Receptury NOVA
+
+My LUTs
+= Moje LUT
+
+Auto (camera)
+= Auto (aparat)
+
+# rc1: webcam HUD row, webcam status, hidden quality messages
+
+Webcam: camera HUD (experimental)
+= Webcam: HUD aparatu (eksperym.)
