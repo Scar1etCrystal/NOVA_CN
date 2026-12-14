@@ -19,6 +19,7 @@ int g9g_cfg_engine = G9G_ENG_FILM;
 int g9g_cfg_size   = G9G_SZ_MED;
 int g9g_cfg_chroma = 1;
 int g9g_cfg_stamp  = G9G_STAMP_OFF;
+int g9g_cfg_hal    = G9G_HAL_OFF;
 int g9g_cfg_bw_hint = 0;
 
 int g9g_sigma(int level, int cls)
@@ -38,17 +39,38 @@ void g9g_kernel(int cls, int k[3])
     }
 }
 
-/* Static work BSS (~10.7 KiB total): fine noise ring + half-res coarse clump ring + tables */
-static u8 g_ring[3][G9G_STRIP + 4] __attribute__((aligned(8)));
-static u8 c_ring[3][G9G_STRIP / 2 + 6] __attribute__((aligned(8)));
-static u8 c_row[2][G9G_STRIP / 2 + 4] __attribute__((aligned(8)));
-static u8 g_gauss[1024] __attribute__((aligned(8)));
-static u8 g_amp[256];
+/* Shared work BSS: film grain line rings (13,238 B) or 2D halation coarse grids (13,200 B). */
+#define HAL_GW           160u
+#define HAL_GH_BAND_MAX   60u
+#define HAL_PAD_TOP        6u
+#define HAL_GH_TOTAL     (HAL_GH_BAND_MAX + HAL_PAD_TOP) /* 66 */
+#define HAL_OW           (HAL_GW / 2u)                   /* 80 */
+#define HAL_OH_TOTAL     (HAL_GH_TOTAL / 2u)             /* 33 */
+
+static union {
+    struct {
+        u8 g_ring[3][G9G_STRIP + 4];
+        u8 c_ring[3][G9G_STRIP / 2 + 6];
+        u8 c_row[2][G9G_STRIP / 2 + 4];
+    } gr;
+    struct {
+        u8 b_in[HAL_GH_TOTAL][HAL_GW];
+        u8 b_out[HAL_OH_TOTAL][HAL_OW];
+    } hal;
+} g_work __attribute__((aligned(8)));
+#define g_ring (g_work.gr.g_ring)
+#define c_ring (g_work.gr.c_ring)
+#define c_row  (g_work.gr.c_row)
+
+static u8  s_hal_prev[HAL_PAD_TOP][HAL_GW];
+static u32 s_hal_prev_valid;
+static u8  g_gauss[1024] __attribute__((aligned(8)));
+static u8  g_amp[256];
 static int g_sig_key = -1;
 
 u32 g9g_work_bytes(void)
 {
-    return sizeof g_ring + sizeof c_ring + sizeof c_row + sizeof g_gauss + sizeof g_amp;
+    return sizeof g_work + sizeof s_hal_prev + sizeof g_gauss + sizeof g_amp;
 }
 
 static inline u32 fmix(u32 v)
@@ -331,6 +353,317 @@ void g9g_chroma_band(const u8 *src_y, const u8 *src_c, u8 *dst_c, u32 w, u32 h, 
     }
 }
 
+/* ==================== True 2D Cinema Film Halation (160x120 dual-radius YCbCr) ==================== */
+static u8  hal_exc[256];
+static int hal_exc_ok;
+
+static void hal_init_exc(void)
+{
+    if (hal_exc_ok) return;
+    for (int v = 0; v < 256; v++) {
+        if (v <= 188) {
+            hal_exc[v] = 0u;
+        } else {
+            int lin = ((v - 188) * 255) / 67;
+            hal_exc[v] = (u8)((lin * lin) >> 8);
+        }
+    }
+    hal_exc_ok = 1;
+}
+
+static void hal_blur121(u8 *buf, u32 bw, u32 bh, u32 stride, int passes)
+{
+    if (!bw || !bh) return;
+    u8 prev_row[HAL_GW];
+    for (int p = 0; p < passes; p++) {
+        for (u32 y = 0; y < bh; y++) {
+            u8 *r = buf + y * stride;
+            int prev = r[0], cur = r[0];
+            for (u32 x = 0; x + 1u < bw; x++) {
+                int nxt = r[x + 1u];
+                r[x] = (u8)((prev + 2 * cur + nxt + 2) >> 2);
+                prev = cur;
+                cur = nxt;
+            }
+            r[bw - 1u] = (u8)((prev + 3 * cur + 2) >> 2);
+        }
+        for (u32 x = 0; x < bw; x++) prev_row[x] = buf[x];
+        for (u32 y = 0; y + 1u < bh; y++) {
+            u8 *rc = buf + y * stride;
+            const u8 *rn = buf + (y + 1u) * stride;
+            for (u32 x = 0; x < bw; x++) {
+                int c = rc[x];
+                rc[x] = (u8)((prev_row[x] + 2 * c + rn[x] + 2) >> 2);
+                prev_row[x] = (u8)c;
+            }
+        }
+        u8 *rl = buf + (bh - 1u) * stride;
+        for (u32 x = 0; x < bw; x++) {
+            rl[x] = (u8)((prev_row[x] + 3 * rl[x] + 2) >> 2);
+        }
+    }
+}
+
+static void hal_stripe(const u8 *src_y, const u8 *src_c, u8 *dst_y, u8 *dst_c,
+                       u32 w, u32 sh, u32 stride, int fmt, int h_gain, int is_bw,
+                       u32 band_row0, int cont)
+{
+    u32 gh = (sh * HAL_GW + (w >> 1)) / w;
+    if (gh < 4u) gh = 4u;
+    if (gh > HAL_GH_BAND_MAX) gh = HAL_GH_BAND_MAX;
+
+    u32 pad = (cont && s_hal_prev_valid) ? HAL_PAD_TOP : 0u;
+    u32 gh_tot = gh + pad;
+    u32 oh = (gh_tot + 1u) >> 1;
+    if (oh < 2u) oh = 2u;
+
+    for (u32 r = 0; r < pad; r++) {
+        for (u32 gx = 0; gx < HAL_GW; gx++) g_work.hal.b_in[r][gx] = s_hal_prev[r][gx];
+    }
+
+    /* 1. Downsample highlight excitation energy into b_in[pad .. pad+gh-1] */
+    u32 step = (w >= 3200u) ? 4u : ((w >= 1600u) ? 2u : 1u);
+    u32 x_lims[HAL_GW + 1u];
+    for (u32 gx = 0; gx <= HAL_GW; gx++) x_lims[gx] = (gx * w) / HAL_GW;
+
+    for (u32 gy = 0; gy < gh; gy++) {
+        u32 y0 = (gy * sh) / gh;
+        u32 y1 = ((gy + 1u) * sh) / gh;
+        if (y1 <= y0) y1 = y0 + 1u;
+        for (u32 gx = 0; gx < HAL_GW; gx++) {
+            u32 x0 = x_lims[gx];
+            u32 x1 = x_lims[gx + 1u];
+            if (x1 <= x0) x1 = x0 + 1u;
+            u32 sum = 0u, cnt = 0u, pk = 0u;
+            for (u32 y = y0; y < y1; y += step) {
+                const u8 *yr = src_y + y * stride;
+                const i8 *cr_row = (!is_bw && src_c) ? (const i8 *)(src_c + (fmt == 0 ? y : (y >> 1)) * stride) : 0;
+                for (u32 x = x0; x < x1; x += step) {
+                    int yv = yr[x];
+                    if (cr_row) {
+                        u32 px2 = x & ~1u;
+                        if (px2 + 1u >= w && w >= 2u) px2 = (w - 2u) & ~1u;
+                        int cr = (int)cr_row[px2 + 1u];
+                        if (cr > 0) {
+                            yv += cr;
+                            if (yv > 255) yv = 255;
+                        }
+                    }
+                    u32 e = hal_exc[yv];
+                    sum += e;
+                    if (e > pk) pk = e;
+                    cnt++;
+                }
+            }
+            u32 m = cnt ? (sum / cnt) : 0u;
+            g_work.hal.b_in[pad + gy][gx] = (u8)((m * 2u + pk + 1u) / 3u);
+        }
+    }
+
+    /* 2. Save raw bottom rows for next band / stripe continuity */
+    for (u32 r = 0; r < HAL_PAD_TOP; r++) {
+        int src_r = (int)gh_tot - (int)HAL_PAD_TOP + (int)r;
+        if (src_r < 0) src_r = 0;
+        for (u32 gx = 0; gx < HAL_GW; gx++) s_hal_prev[r][gx] = g_work.hal.b_in[src_r][gx];
+    }
+    s_hal_prev_valid = 1u;
+
+    /* 3. Build 2x2 downsampled outer grid from raw b_in BEFORE blurring b_in */
+    for (u32 oy = 0; oy < oh; oy++) {
+        u32 iy0 = oy << 1;
+        u32 iy1 = (iy0 + 1u < gh_tot) ? (iy0 + 1u) : iy0;
+        const u8 *r0 = g_work.hal.b_in[iy0];
+        const u8 *r1 = g_work.hal.b_in[iy1];
+        u8 *ob = g_work.hal.b_out[oy];
+        for (u32 ox = 0; ox < HAL_OW; ox++) {
+            u32 ix = ox << 1;
+            ob[ox] = (u8)(((u32)r0[ix] + (u32)r0[ix + 1u] + (u32)r1[ix] + (u32)r1[ix + 1u] + 2u) >> 2);
+        }
+    }
+
+    /* 4. Dual-scale separable [1,2,1]/4 blur: outer 3 passes (sigma ~2.45@160x120), inner 2 passes (~1.0) */
+    hal_blur121(&g_work.hal.b_out[0][0], HAL_OW, oh, HAL_OW, 3);
+    hal_blur121(&g_work.hal.b_in[0][0], HAL_GW, gh_tot, HAL_GW, 2);
+
+    /* 5. Bilinear upsample + screen-falloff YCbCr composite per row */
+    u8 row_in[HAL_GW];
+    u8 row_out[HAL_OW];
+    u32 x_spans[HAL_GW + 1u];
+    x_spans[0] = 0u;
+    for (u32 gx = 1u; gx < HAL_GW; gx++) x_spans[gx] = ((gx * w) / HAL_GW) & ~1u;
+    x_spans[HAL_GW] = w;
+
+    const u32 step_num = 2u * HAL_GW * 128u;
+    const u32 sq = step_num / w;
+    const u32 sr = step_num - sq * w;
+    const int max_ui_in = (int)(HAL_GW - 1u) * 256;
+    const int max_ui_out = (int)(HAL_OW - 1u) * 256;
+
+    for (u32 ly = 0; ly < sh; ly++) {
+        int vy_in = (int)pad * 256 + (int)(((2u * ly + 1u) * gh * 128u) / sh) - 128;
+        if (vy_in < 0) vy_in = 0;
+        int max_vy_in = (int)(gh_tot - 1u) * 256;
+        if (vy_in > max_vy_in) vy_in = max_vy_in;
+        int yi0 = vy_in >> 8;
+        int yi1 = (yi0 + 1 < (int)gh_tot) ? (yi0 + 1) : yi0;
+        int fyi = vy_in & 255;
+        int iy0 = 256 - fyi;
+        const u8 *bi_r0 = g_work.hal.b_in[yi0];
+        const u8 *bi_r1 = g_work.hal.b_in[yi1];
+        for (u32 gx = 0; gx < HAL_GW; gx++) {
+            row_in[gx] = (u8)((bi_r0[gx] * iy0 + bi_r1[gx] * fyi + 128) >> 8);
+        }
+
+        int vy_out = (vy_in - 128) >> 1;
+        if (vy_out < 0) vy_out = 0;
+        int max_vy_out = (int)(oh - 1u) * 256;
+        if (vy_out > max_vy_out) vy_out = max_vy_out;
+        int yo0 = vy_out >> 8;
+        int yo1 = (yo0 + 1 < (int)oh) ? (yo0 + 1) : yo0;
+        int fyo = vy_out & 255;
+        int iyo = 256 - fyo;
+        const u8 *bo_r0 = g_work.hal.b_out[yo0];
+        const u8 *bo_r1 = g_work.hal.b_out[yo1];
+        for (u32 ox = 0; ox < HAL_OW; ox++) {
+            row_out[ox] = (u8)((bo_r0[ox] * iyo + bo_r1[ox] * fyo + 128) >> 8);
+        }
+
+        u8 *dy = dst_y + ly * stride;
+        int write_c = (!is_bw && dst_c && (fmt == 0 || ((band_row0 + ly) & 1u) == 0u));
+        i8 *dc = write_c ? (i8 *)(dst_c + (fmt == 0 ? ly : (ly >> 1)) * stride) : 0;
+
+        for (u32 gx = 0; gx < HAL_GW; gx++) {
+            u32 x0 = x_spans[gx], x1 = x_spans[gx + 1u];
+            if (x0 >= x1) continue;
+
+            int ui_s = (int)(((2u * x0 + 1u) * HAL_GW * 128u) / w) - 128;
+            int ui_e = (int)(((2u * (x1 - 1u) + 1u) * HAL_GW * 128u) / w) - 128;
+            if (ui_s < 0) ui_s = 0;
+            if (ui_e > max_ui_in) ui_e = max_ui_in;
+            int xi_min = ui_s >> 8;
+            int xi_max = (ui_e >> 8) + 1;
+            if (xi_max >= (int)HAL_GW) xi_max = (int)HAL_GW - 1;
+            int xi_mid = (xi_min + xi_max) >> 1;
+
+            int uo_s = (ui_s - 128) >> 1; if (uo_s < 0) uo_s = 0;
+            int uo_e = (ui_e - 128) >> 1; if (uo_e < 0) uo_e = 0; if (uo_e > max_ui_out) uo_e = max_ui_out;
+            int xo_min = uo_s >> 8;
+            int xo_max = (uo_e >> 8) + 1;
+            if (xo_max >= (int)HAL_OW) xo_max = (int)HAL_OW - 1;
+
+            if (!(row_in[xi_min] | row_in[xi_mid] | row_in[xi_max] | row_out[xo_min] | row_out[xo_max])) {
+                continue;
+            }
+
+            u32 num = (2u * x0 + 1u) * HAL_GW * 128u;
+            u32 q = num / w;
+            u32 rem = num - q * w;
+
+            u32 x = x0;
+            while (x + 1u < x1) {
+                int ui0 = (int)q - 128;
+                if (ui0 < 0) ui0 = 0; else if (ui0 > max_ui_in) ui0 = max_ui_in;
+                int x0i = ui0 >> 8, f0i = ui0 & 255;
+                int x1i = (x0i + 1 < (int)HAL_GW) ? (x0i + 1) : x0i;
+                int bi0 = (row_in[x0i] * (256 - f0i) + row_in[x1i] * f0i + 128) >> 8;
+
+                int uo0 = (ui0 - 128) >> 1;
+                if (uo0 < 0) uo0 = 0; else if (uo0 > max_ui_out) uo0 = max_ui_out;
+                int x0o = uo0 >> 8, f0o = uo0 & 255;
+                int x1o = (x0o + 1 < (int)HAL_OW) ? (x0o + 1) : x0o;
+                int bo0 = (row_out[x0o] * (256 - f0o) + row_out[x1o] * f0o + 128) >> 8;
+
+                q += sq; rem += sr; if (rem >= w) { q++; rem -= w; }
+
+                int ui1 = (int)q - 128;
+                if (ui1 < 0) ui1 = 0; else if (ui1 > max_ui_in) ui1 = max_ui_in;
+                x0i = ui1 >> 8; f0i = ui1 & 255;
+                x1i = (x0i + 1 < (int)HAL_GW) ? (x0i + 1) : x0i;
+                int bi1 = (row_in[x0i] * (256 - f0i) + row_in[x1i] * f0i + 128) >> 8;
+
+                int uo1 = (ui1 - 128) >> 1;
+                if (uo1 < 0) uo1 = 0; else if (uo1 > max_ui_out) uo1 = max_ui_out;
+                x0o = uo1 >> 8; f0o = uo1 & 255;
+                x1o = (x0o + 1 < (int)HAL_OW) ? (x0o + 1) : x0o;
+                int bo1 = (row_out[x0o] * (256 - f0o) + row_out[x1o] * f0o + 128) >> 8;
+
+                q += sq; rem += sr; if (rem >= w) { q++; rem -= w; }
+
+                int yv0 = dy[x], yv1 = dy[x + 1u];
+                int scr0 = 255 - yv0;
+                int ai0 = (((bi0 * scr0) >> 8) * h_gain) >> 8;
+                int ao0 = (((bo0 * scr0) >> 8) * h_gain) >> 8;
+                int nv0 = yv0 + ((ai0 * 142 + ao0 * 148) >> 8);
+                dy[x] = (u8)(nv0 > 255 ? 255 : nv0);
+
+                int scr1 = 255 - yv1;
+                int ai1 = (((bi1 * scr1) >> 8) * h_gain) >> 8;
+                int ao1 = (((bo1 * scr1) >> 8) * h_gain) >> 8;
+                int nv1 = yv1 + ((ai1 * 142 + ao1 * 148) >> 8);
+                dy[x + 1u] = (u8)(nv1 > 255 ? 255 : nv1);
+
+                if (dc) {
+                    int scrp = 255 - ((yv0 + yv1 + 1) >> 1);
+                    int bip = (bi0 + bi1 + 1) >> 1;
+                    int bop = (bo0 + bo1 + 1) >> 1;
+                    int aip = (((bip * scrp) >> 8) * h_gain) >> 8;
+                    int aop = (((bop * scrp) >> 8) * h_gain) >> 8;
+                    int ncb = (int)dc[x] - ((aip * 74 + aop * 80) >> 8);
+                    int ncr = (int)dc[x + 1u] + ((aip * 96 + aop * 176) >> 8);
+                    dc[x]      = (i8)(ncb < -128 ? -128 : ncb > 127 ? 127 : ncb);
+                    dc[x + 1u] = (i8)(ncr < -128 ? -128 : ncr > 127 ? 127 : ncr);
+                }
+                x += 2u;
+            }
+            if (x < x1) {
+                int ui0 = (int)q - 128;
+                if (ui0 < 0) ui0 = 0; else if (ui0 > max_ui_in) ui0 = max_ui_in;
+                int x0i = ui0 >> 8, f0i = ui0 & 255;
+                int x1i = (x0i + 1 < (int)HAL_GW) ? (x0i + 1) : x0i;
+                int bi0 = (row_in[x0i] * (256 - f0i) + row_in[x1i] * f0i + 128) >> 8;
+
+                int uo0 = (ui0 - 128) >> 1;
+                if (uo0 < 0) uo0 = 0; else if (uo0 > max_ui_out) uo0 = max_ui_out;
+                int x0o = uo0 >> 8, f0o = uo0 & 255;
+                int x1o = (x0o + 1 < (int)HAL_OW) ? (x0o + 1) : x0o;
+                int bo0 = (row_out[x0o] * (256 - f0o) + row_out[x1o] * f0o + 128) >> 8;
+
+                int yv0 = dy[x];
+                int scr0 = 255 - yv0;
+                int ai0 = (((bi0 * scr0) >> 8) * h_gain) >> 8;
+                int ao0 = (((bo0 * scr0) >> 8) * h_gain) >> 8;
+                int nv0 = yv0 + ((ai0 * 142 + ao0 * 148) >> 8);
+                dy[x] = (u8)(nv0 > 255 ? 255 : nv0);
+            }
+        }
+    }
+}
+
+void g9g_halation_band(const u8 *src_y, const u8 *src_c, u8 *dst_y, u8 *dst_c,
+                       u32 w, u32 h, u32 stride, int fmt, int level, int is_bw, int cont_top)
+{
+    static const int HAL_GAIN[4] = { 0, 180, 290, 400 };
+    if (level < G9G_HAL_LOW || level > G9G_HAL_HIGH || !src_y || !dst_y || !w || !h || stride < w) return;
+    hal_init_exc();
+    if (!cont_top) s_hal_prev_valid = 0u;
+
+    u32 max_sh = ((w * HAL_GH_BAND_MAX) / HAL_GW) & ~1u;
+    if (max_sh < 16u) max_sh = 16u;
+    int cur_cont = cont_top ? 1 : 0;
+
+    for (u32 y0 = 0u; y0 < h; ) {
+        u32 sh = h - y0;
+        if (sh > max_sh) sh = max_sh;
+        const u8 *sy = src_y + y0 * stride;
+        const u8 *sc = src_c ? (src_c + (fmt == 0 ? y0 : (y0 >> 1)) * stride) : 0;
+        u8 *dy = dst_y + y0 * stride;
+        u8 *dc = dst_c ? (dst_c + (fmt == 0 ? y0 : (y0 >> 1)) * stride) : 0;
+        hal_stripe(sy, sc, dy, dc, w, sh, stride, fmt, HAL_GAIN[level], is_bw, y0, cur_cont);
+        cur_cont = 1;
+        y0 += sh;
+    }
+}
+
 /* ==================== b254 Amber JPEG Date Watermark ('YY  M  D) ==================== */
 /* Amber #F59928 -> Y=168, signed Cb=-72, signed Cr=+55, 85% opacity (217/256) */
 #define STAMP_Y     168
@@ -607,13 +940,14 @@ int nova_g9_blend(u32 *rq)
     int r = FW_BLEND(rq);
     u32 cfg = nova_g9_cfg, w, h, st, hc, W, H, src, now, t0, row0;
     const u32 *full;
-    int tid = 0, lvl, sp;
+    int tid = 0, lvl, sp, hl;
     nova_g9_stats[0]++;
     if (!(cfg & G9G_CFG_ON) || rq[19] != 0) return r;
     lvl = (int)(cfg & 3u);
     sp = (int)((cfg >> G9G_CFG_STAMP_SHIFT) & 3u);
+    hl = (int)((cfg >> G9G_CFG_HAL_SHIFT) & 3u);
     w = rq[1]; h = rq[2]; st = rq[10];
-    if ((lvl < G9G_LOW && sp == G9G_STAMP_OFF) || !w || !h || w > G9G_MAXW || st < w || (rq[0] != 0 && rq[0] != 1)) {
+    if ((lvl < G9G_LOW && sp == G9G_STAMP_OFF && hl == G9G_HAL_OFF) || !w || !h || w > G9G_MAXW || st < w || (rq[0] != 0 && rq[0] != 1)) {
         nova_g9_stats[4]++;
         return r;
     }
@@ -628,7 +962,7 @@ int nova_g9_blend(u32 *rq)
         s_started++;
         if ((int)(n - s_started) > 0) s_hold = 1;
         if (!(q & 1u)) s_mode = 0, nova_g9_stats[3]++;
-        else if (s_hold && lvl > 0) s_mode = 0, nova_g9_stats[2]++;
+        else if (s_hold && (lvl > 0 || hl > 0)) s_mode = 0, nova_g9_stats[2]++;
         else s_mode = 1;
         s_cls = W * H >= 12000000u ? 3 : W * H >= 6000000u ? 2 : 1;
         s_seed = fmix(now ^ (n * 0x9e3779b9u) ^ 0x6a09e667u);
@@ -660,6 +994,7 @@ int nova_g9_blend(u32 *rq)
             cpy(D, A, st * h);
             cpy(Dc, Ac, st * hc);
         }
+        if (hl > 0) g9g_halation_band(A, Ac, D, Dc, w, h, st, (int)rq[0], hl, s_is_bw, row0 > 0u);
         if (sp) g9g_stamp_band(D, Dc, w, h, st, (int)rq[0], W, H, row0, sp, s_yr, s_mon, s_day);
         FW_FLUSH(D, st * h); FW_FLUSH(Dc, st * hc);
         FW_FLUSH(A, st * h); FW_FLUSH(Ac, st * hc);
@@ -687,22 +1022,29 @@ static void bl_enc(u32 from, u32 to, u8 *o)
 }
 static int is4(u32 a, const u8 *b) { return p_peek8(a) == b[0] && p_peek8(a + 1) == b[1] && p_peek8(a + 2) == b[2] && p_peek8(a + 3) == b[3]; }
 
-int g9g_hook_set2(int level, int stamp)
+int g9g_hook_set3(int level, int stamp, int hal)
 {
     u8 b[4];
     if (level < G9G_OFF) level = G9G_OFF;
     if (level > G9G_HIGH) level = G9G_HIGH;
     if (stamp < G9G_STAMP_OFF || stamp > G9G_STAMP_DOT) stamp = G9G_STAMP_OFF;
-    if (level == G9G_OFF && stamp == G9G_STAMP_OFF) { g9g_hook_off(); return 0; }
+    if (hal < G9G_HAL_OFF || hal > G9G_HAL_HIGH) hal = G9G_HAL_OFF;
+    if (level == G9G_OFF && stamp == G9G_STAMP_OFF && hal == G9G_HAL_OFF) { g9g_hook_off(); return 0; }
     if (!bl_ok(SITE, (u32)nova_g9_blend)) return -3;
     bl_enc(SITE, (u32)nova_g9_blend, b);
     if (!is4(SITE, ORIG) && !is4(SITE, b)) return -1;
-    nova_g9_cfg = G9G_CFG_ON | (stamp ? G9G_CFG_STAMP : 0u) | ((u32)stamp << G9G_CFG_STAMP_SHIFT) | (u32)level;
+    nova_g9_cfg = G9G_CFG_ON
+                | (stamp ? G9G_CFG_STAMP : 0u)
+                | (hal ? G9G_CFG_HAL : 0u)
+                | ((u32)hal << G9G_CFG_HAL_SHIFT)
+                | ((u32)stamp << G9G_CFG_STAMP_SHIFT)
+                | (u32)level;
     if (!is4(SITE, b)) p_code_patch(SITE, b, 4);
     return 0;
 }
 
-int g9g_hook_set(int level) { return g9g_hook_set2(level, g9g_cfg_stamp); }
+int g9g_hook_set2(int level, int stamp) { return g9g_hook_set3(level, stamp, g9g_cfg_hal); }
+int g9g_hook_set(int level) { return g9g_hook_set3(level, g9g_cfg_stamp, g9g_cfg_hal); }
 
 void g9g_hook_off(void)
 {

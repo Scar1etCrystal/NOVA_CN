@@ -3358,3 +3358,10 @@ Level gauge updated
 
 Level gauge patch mismatch
 = 水平仪固件地址不匹配
+
+# pages.c / g9grain.c: True 2D film halation
+Film halation
+= 电影卷光晕
+
+2D CineStill-style warm crimson-orange highlight halation on JPEG photos (RAW untouched; works with or without grain)
+= 在 JPEG 照片高光与红色霓虹边缘叠加真·2D 红橙色电影卷光晕（不影响 RAW，可独立于颗粒开启）

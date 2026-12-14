@@ -344,14 +344,14 @@ static int grain_inst_lv = -1;                /* b195: the grain state last inst
 static void grain_apply(void)
 {
     g9g_cfg_bw_hint = (cfg.lmonod || !cfg.look_colour) ? 1 : 0;
-    int lv = feat_grain_level(), sp = g9g_cfg_stamp;
-    if (!grain_session && (lv || sp)) return;
-    if (lv <= 0 && sp <= 0) { g9g_hook_off(); if (grain_state() & 0x100) grain_off(); grain_inst_lv = -1; return; }
-    int key = lv | (sp << 4) | (g9g_cfg_engine << 8) | (g9g_cfg_size << 10) | (g9g_cfg_chroma << 12);
+    int lv = feat_grain_level(), sp = g9g_cfg_stamp, hl = g9g_cfg_hal;
+    if (!grain_session && (lv || sp || hl)) return;
+    if (lv <= 0 && sp <= 0 && hl <= 0) { g9g_hook_off(); if (grain_state() & 0x100) grain_off(); grain_inst_lv = -1; return; }
+    int key = lv | (sp << 4) | (hl << 6) | (g9g_cfg_engine << 8) | (g9g_cfg_size << 10) | (g9g_cfg_chroma << 12);
     if (grain_inst_lv == key) return;
     int sz = GRAIN_SIZE_NATIVE;
-    if (grain_set(lv > 0 ? lv : 1, sz) < 0) { cfg.grain = 1; g9g_cfg_stamp = 0; g9g_hook_off(); grain_off(); grain_inst_lv = -1; set_status("Grain: firmware bytes differ, left off"); return; }
-    if (g9g_hook_set2(lv, sp) < 0 && lv > 0) set_status("Lumix grain: firmware bytes differ, Rough grain used");
+    if (grain_set(lv > 0 ? lv : 1, sz) < 0) { cfg.grain = 1; g9g_cfg_stamp = 0; g9g_cfg_hal = 0; g9g_hook_off(); grain_off(); grain_inst_lv = -1; set_status("Grain: firmware bytes differ, left off"); return; }
+    if (g9g_hook_set3(lv, sp, hl) < 0 && lv > 0) set_status("Lumix grain: firmware bytes differ, Rough grain used");
     grain_inst_lv = key;
 }
 void feat_grain_changed(void) { grain_dirty = 0; grain_session = 1; grain_inst_lv = -1; grain_apply(); }
@@ -1650,7 +1650,7 @@ extern int og_uv; void og_uv_changed(void);
     X(custom_splash, splash_cfg_on, 0, 1, 0) X(splash_hold, splash_cfg_hold, 0, 4, 0) \
     X(shutter_snd, shutsnd_cfg_on, 0, 1, 0) X(shutter_slot, shutsnd_cfg_slot, 0, 4, 0) X(shutter_vol, shutsnd_cfg_vol, 0, 3, 1) \
     X(grain_eng, g9g_cfg_engine, 0, 1, 0) X(grain_sz, g9g_cfg_size, 0, 2, 1) \
-    X(grain_col, g9g_cfg_chroma, 0, 1, 1) X(date_stamp, g9g_cfg_stamp, 0, 2, 0) \
+    X(grain_col, g9g_cfg_chroma, 0, 1, 1) X(date_stamp, g9g_cfg_stamp, 0, 2, 0) X(halation, g9g_cfg_hal, 0, 3, 0) \
     X(peak_sens, peak_cfg_sens, 0, 5, 0) X(peak_noiso, peak_cfg_noiso, 0, 1, 1) X(peak_col, peak_cfg_color, 0, 6, 0) \
     X(level_size, level_cfg_size, 0, 2, 0) X(level_nobg, level_cfg_nobg, 0, 1, 0)
 /* b184: favourites. Four maps of 30 bits = 120 films (the shelf carries 82 at most); a bit is never written
@@ -2000,7 +2000,7 @@ const char *feat_boot_note(void) { return boot_note; }
 static int img_effect_set(void)
 {
     return cfg.look | cfg.lut | cfg.live | cfg.texture | cfg.lmonod | cfg.look_sat | (cfg.grain > 1)
-         | g9g_cfg_stamp
+         | g9g_cfg_stamp | g9g_cfg_hal
          | cfg.t_contrast | cfg.t_shadows | cfg.t_highlights | cfg.t_black | cfg.t_white | cfg.t_mid
          | cfg.cm_s0 | cfg.cm_s1 | cfg.cm_s2 | cfg.cm_s3 | cfg.cm_s4 | cfg.cm_s5 | cfg.cm_s6 | cfg.cm_s7
          | cfg.cm_h0 | cfg.cm_h1 | cfg.cm_h2 | cfg.cm_h3 | cfg.cm_h4 | cfg.cm_h5 | cfg.cm_h6 | cfg.cm_h7
@@ -2021,12 +2021,12 @@ void feat_boot_apply(void)
      * style, exactly as before), the values are put back at the end of this function with nothing applied here, and
      * feat_tick() applies them on the first pass that has the camera on its shooting screen. That is the same code
      * path, and the same timing, a film or a LUT picked from the menu gets. */
-    int w_stamp = g9g_cfg_stamp;
+    int w_stamp = g9g_cfg_stamp, w_hal = g9g_cfg_hal;
     config w_cfg = cfg;
     cfg.look = 0; cfg.look_strength = 100; cfg.look_sat = 0; cfg.look_colour = 1;
     cfg.live = 0; cfg.lut = 0; auto_look = auto_lut = 0; stash_on = 0;
     cfg.film_var = 0; cfg.grain = 1; cfg.lmonod = 0; cfg.texture = 0;
-    g9g_cfg_stamp = 0;
+    g9g_cfg_stamp = 0; g9g_cfg_hal = 0;
     cfg.t_contrast = cfg.t_shadows = cfg.t_highlights = cfg.t_black = cfg.t_white = cfg.t_mid = 0;
     cfg.cm_s0 = cfg.cm_s1 = cfg.cm_s2 = cfg.cm_s3 = cfg.cm_s4 = cfg.cm_s5 = cfg.cm_s6 = cfg.cm_s7 = 0;
     cfg.cm_h0 = cfg.cm_h1 = cfg.cm_h2 = cfg.cm_h3 = cfg.cm_h4 = cfg.cm_h5 = cfg.cm_h6 = cfg.cm_h7 = 0;
@@ -2036,7 +2036,7 @@ void feat_boot_apply(void)
     cfg.look = (w_cfg.look > 0 && w_cfg.look <= look_count()) ? w_cfg.look : 0;   /* b160: put back, applied by feat_tick() */
     cfg.look_strength = w_cfg.look_strength; cfg.look_sat = w_cfg.look_sat; cfg.look_colour = w_cfg.look_colour;
     cfg.film_var = w_cfg.film_var; cfg.grain = w_cfg.grain;
-    g9g_cfg_stamp = w_stamp;
+    g9g_cfg_stamp = w_stamp; g9g_cfg_hal = w_hal;
     cfg.lmonod = w_cfg.lmonod; cfg.texture = w_cfg.texture; cfg.lut = w_cfg.lut; cfg.live = w_cfg.live;
     cfg.t_contrast = w_cfg.t_contrast; cfg.t_shadows = w_cfg.t_shadows; cfg.t_highlights = w_cfg.t_highlights;
     cfg.t_black = w_cfg.t_black; cfg.t_white = w_cfg.t_white; cfg.t_mid = w_cfg.t_mid;

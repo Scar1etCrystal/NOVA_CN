@@ -81,8 +81,9 @@ Every firmware build MUST satisfy all of the following (`nova_payload.ld` / `fwd
 - **`src/peaking.c` / `src/peaking.h`**:
   - Patches VOU peaking edge detection registers & colour table (zero CPU cost): sensitivity boost modes, ISO-raise suppression, and 6 custom highlight colours.
 - **`src/g9grain.c` / `src/g9grain.h`**:
-  - Hooks still JPEG blend worker (`SITE = 0x000e3b52`, `bl 0xe31d2`) after `FW_BLEND(rq)`. Provides switchable Authentic Film vs Classic G9 grain, particle size, auto chroma dye clouds (skipping B&W images via `probe_bw_chroma`), and b254-spec amber date stamp (`7-segment` / `Dot matrix`).
-  - Disassembly/runtime note for future post-shot JPEG effects: `full = rq - (0x13c / 4)` holds full-frame metadata (`full[1]=W`, `full[2]=H`, `full[5]=src_Y` buffer) prior to band processing on `tid == 58`.
+  - Hooks still JPEG blend worker (`SITE = 0x000e3b52`, `bl 0xe31d2`) after `FW_BLEND(rq)`. Provides switchable Authentic Film vs Classic G9 grain, particle size, auto chroma dye clouds (skipping B&W images via `probe_bw_chroma`), **True 2D Cinema Film Halation (`g9g_cfg_hal` / `g9g_halation_band`, persisted as `NOVA.CFG` key `halation`)**, and b254-spec amber date stamp (`7-segment` / `Dot matrix`).
+  - `g_work` union reuses the `13,238 B` grain line-ring BSS slot (`gr` vs `hal` `160×66` inner + `80×33` outer coarse grids = `13,200 B`), plus `s_hal_prev[6][160]` (`960 B`) for cross-band seam continuity (`cont_top`). When `s_is_bw` is set, halation runs luma-only (no red tint).
+  - Disassembly/runtime note for future post-shot JPEG effects: `full = rq - (0x13c / 4)` holds full-frame metadata (`full[1]=W`, `full[2]=H`, `full[5]=src_Y` buffer) prior to band processing on `tid == 58`; band-local `A`/`Ac`/`D`/`Dc` pointers cover safe CPU-aliased segments.
 - **`src/ui.c`, `src/menu.c`, `src/feat.c`, `src/fw.c`**:
   - Touch scroll fix via `ui_hits_relist()` and list/sheet hit syncing (prevents stale tap hits after dragging).
   - Non-spring list/page scroll animations removed while keeping switch `knob[i]` & filmstrip `sh_pos` springs.

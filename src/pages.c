@@ -184,6 +184,7 @@ static item it_looks[] = {
  {"Grain size", IT_CHOICE, FL_EXP, IC_DEBLUR, &g9g_cfg_size, GRAIN_SIZES, N(GRAIN_SIZES), 0,0,0,0, grain_changed, 0, "Authentic film particle size: Fine = crisp silver halide; Medium = classic 400-speed; Coarse = ISO 1600 organic clumps", 0},
  {"Chroma grain", IT_CHOICE, FL_EXP, IC_COLORIZE, &g9g_cfg_chroma, GRAIN_CHROMA, N(GRAIN_CHROMA), 0,0,0,0, grain_changed, 0, "Subtle color negative dye-cloud variation in midtones; B&W films remain pure luminance", 0},
  {"Date stamp", IT_CHOICE, FL_EXP, IC_TIMER, &g9g_cfg_stamp, DATE_STAMPS, N(DATE_STAMPS), 0,0,0,0, grain_changed, 0, "Imprint camera clock date ('YY M D) on JPEG bottom-right in amber 7-segment or dot-matrix font (works with or without grain)", 0},
+ {"Film halation", IT_CHOICE, FL_EXP, IC_BLUR_ON, &g9g_cfg_hal, TEXT4, N(TEXT4), 0,0,0,0, grain_changed, 0, "2D CineStill-style warm crimson-orange highlight halation on JPEG photos (RAW untouched; works with or without grain)", 0},
  {"Texture (video / live)", IT_CHOICE, FL_EXP, IC_SCIENCE, &cfg.texture, TEXT4, N(TEXT4), 0,0,0,0, engine_changed, 0, "Not film grain: less noise reduction, more detail, so the sensor's own noise shows (stronger at high ISO). Subtle on the LCD: judge it on the file", 0},
  {"Options", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Look colour", IT_TOGGLE, FL_EXP, IC_GRADIENT, &cfg.look_colour, 0,0, 0,0,0,0, look_changed, 0, "Also apply the look's colour response, not only its tone", 0},
