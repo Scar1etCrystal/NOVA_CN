@@ -29,13 +29,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); CN = os.path.dirname(HERE); M
 from PIL import ImageFont, Image, ImageDraw
 
 FONTS = [  # (id, name, face, px) -- id = glyph-pack index of src/i18n.c FONTS[] (F_XL 6 never draws translated text)
+           # b322: the 30 px S9 face (id 7) is gone together with the S9 menu -- cn.c indexes packs by id, not position
     (0, 'F_XS',  'w19', 13),
     (1, 'F_SM',  'w16', 16),
     (2, 'F_MD',  'w16', 20),
     (3, 'F_MDB', 'w19', 20),
     (4, 'F_LG',  'w19', 27),
     (5, 'F_ROW', 'w16', 24),
-    (7, 'F_S9L', 'w16', 30),
 ]
 
 

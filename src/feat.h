@@ -66,7 +66,6 @@ int  feat_film_lut_index(int lk, int var); int feat_film_table(int lk, int var, 
 int  feat_hw_table(u8 *dst);
 int  feat_grain_level(void); void feat_grain_changed(void);
 void feat_apply_sscan(void); void feat_apply_ecm(void); int feat_sscan_text(char *b);
-void feat_webcam_toggle(void); const char *feat_webcam_text(void); int feat_webcam_running(void);                /* Live LUT, instant tone/saturation, WB shift: publishes a new plan for the push hook */
 #define MAXLUT 176                /* b151: 192 -> 176. The Chinese pack (a:\NOVAZH*.BIN) loads its tables into the free RAM
                                    * above _end, up to the warm-restart journal: it needs 28,380 B and b150's LUT cache moved
                                    * _end to 0x903a00, which left 28,160 -- 220 B short, so cn_load() failed and the whole

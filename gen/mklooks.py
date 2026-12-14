@@ -3,7 +3,8 @@
 Curves are designed on the camera's own Standard curve (decoded from the firmware) so exposure stays where the user expects."""
 import math,os,struct
 HERE=os.path.dirname(os.path.abspath(__file__))
-P=open(os.path.join(HERE,'..','..','decrypted_v12','program.plaintext.bin'),'rb').read(); B=0x20000
+ROOT=os.environ.get('GX80_ROOT') or os.path.abspath(os.path.join(HERE,'..','..'))
+P=open(os.path.join(ROOT,'decrypted_v12','program.plaintext.bin'),'rb').read(); B=0x20000
 WIDTHS=[6,6,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,10,11,12,12]
 def decode(rec):
     nib=[]
@@ -52,7 +53,13 @@ def _mine(name,desc,fn,sat,group):
 # V-Log L (tmp/dayVLOG/out/records.json, vlogl_TRUE_lift): literal record, stored byte-exact (not re-fitted). NOVA loads
 # the companion Live LUT itself (feat.c vlog_companion: built-in tables VLOGL_VGO / VLOGL_LIFT, flags 0x07 absolute).
 import json as _json
-VLOG_REC=bytes(_json.load(open(os.path.join(HERE,'..','..','tmp','dayVLOG','out','records.json')))['vlogl_TRUE_lift']['rec'])
+_vr=os.path.join(HERE,'..','..','tmp','dayVLOG','out','records.json')
+if os.path.isfile(_vr):
+    VLOG_REC=bytes(_json.load(open(_vr))['vlogl_TRUE_lift']['rec'])
+else:
+    import re
+    _h=open(os.path.join(HERE,'..','src','vlogluts.h'),encoding='utf-8').read()
+    VLOG_REC=bytes(int(x) for x in re.search(r'vlog_rec\[42\]\s*=\s*\{([^}]*)\}',_h).group(1).split(','))
 assert len(VLOG_REC)==42
 def _lit(name,desc,rec,group):
     d=_mine(name,desc,None,100,group); del d['_fn']; d['_rec']=rec; return d

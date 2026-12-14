@@ -318,6 +318,31 @@ out:
     if (rc == 2) fhd_fix_dbg[5]++;
     return rc;
 }
+/* Rewrites a hidden-quality MP4's PANA box from pro ('J', 2-char 'A?', rate class 2)
+ * to consumer ('H', 'M60'/'M24'/'FHD', rate class 1) for in-camera playback (with AAC audio). */
+static int fix_fhd_pana(int qid)
+{
+    if (p_fopen(c24_fix_path) != 0) return -2;
+    u32 v = 0; int at = find_rate_byte(&v); p_fclose();
+    if (at < 0) return at;
+    int need_hdr = (pana_hdr == 0x4a);
+    int need_tag = (pana_tag[0] == 2 && pana_tag[1] == 'A');
+    int need_rate = ((v >> 4) == 2);
+    if (!need_hdr && !need_tag && !need_rate) return 2;
+    int q = qid & 0x7f;
+    static const u8 tag_m60[4] = { 3, 'M', '6', '0' };
+    static const u8 tag_m24[4] = { 3, 'M', '2', '4' };
+    static const u8 tag_fhd[4] = { 3, 'F', 'H', 'D' };
+    const u8 *tag = (q == 0x2a || q == 0x2d || q == 0x34) ? tag_m60
+                  : (q == 0x2c || q == 0x2f)              ? tag_m24 : tag_fhd;
+    u8 h = 0x48, rb = (u8)((v & 0x0f) | 0x10);
+    if (g9r_io_open_rw(c24_fix_path) != 0) return -5;
+    int ok = (!need_hdr  || (g9r_io_seek(pana_at + 8) == 0 && g9r_io_write(&h, 1) == 1))
+          && (!need_tag  || (g9r_io_seek((u32)at - 9) == 0 && g9r_io_write(tag, 4) == 4))
+          && (!need_rate || (g9r_io_seek((u32)at) == 0 && g9r_io_write(&rb, 1) == 1));
+    g9r_io_close();
+    return ok ? 1 : -6;
+}
 static int fix_one(void)                      /* c24_fix_path set: 1 fixed, 2 already, 0 not ours, <0 error */
 {
     if (p_fopen(c24_fix_path) != 0) return -2;
@@ -359,7 +384,12 @@ static int c24_fix_file(void)
         if (k < sizeof try_d) file = (int)(id & 0xffff) + try_d[k]; else { folder++; file = (int)(k - sizeof try_d) + 1; }
         if (file < 1 || file > 9999 || folder > 999) continue;
         if (g9_rating_dcf_path(c24_fix_path, sizeof c24_fix_path, folder, suf, file, "MP4") < 0) continue;
-        int fhd = fhd_rec_id || c24_fix_extra; int r = fhd ? fix_fhd() : fix_one(); if (k < 5) c24_fix_dbg[1 + k] = r; if (fhd) fhd_fix_dbg[2] = r; if (r != -2) opened = 1;
+        int fhd = fhd_rec_id || c24_fix_extra; int r = fhd ? fix_fhd() : fix_one();
+        if (fhd && (r == 1 || r == 2)) {
+            int rp = fix_fhd_pana(fhd_rec_id ? fhd_rec_id : c24_fix_extra);
+            if (rp == 1) r = 1; else if (rp < 0 && r == 2) r = rp;
+        }
+        if (k < 5) c24_fix_dbg[1 + k] = r; if (fhd) fhd_fix_dbg[2] = r; if (r != -2) opened = 1;
         if (r == 1) { res = 1; for (u32 j = 0; j < sizeof c24_fixed; j++) c24_fixed[j] = c24_fix_path[j]; }
         else if ((r == -5 || r == -6) && res != 1) res = r;
     }

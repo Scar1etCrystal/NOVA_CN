@@ -44,8 +44,10 @@ const char *tr(const char *en)
     return en;
 }
 /* glyph packs: FONTS[i] is the font whose letters pack i extends (identified by its glyph table: the F_SMALL-style aliases share it) */
-extern const font F_XS, F_SM, F_MD, F_MDB, F_LG, F_ROW, F_XL, F_S9L;
-static const glyph *font_key(int i) { static const font *const F[I18N_NFONTS] = { &F_XS, &F_SM, &F_MD, &F_MDB, &F_LG, &F_ROW, &F_XL, &F_S9L }; return F[i]->g; }
+extern const font F_XS, F_SM, F_MD, F_MDB, F_LG, F_ROW, F_XL;
+static const font F_NONE;                 /* b322: the S9 menu is gone; pack 8 must not keep the 7 KB S9 typeface
+                                           * alive, so it points at an empty font (no glyph lookup can match it) */
+static const glyph *font_key(int i) { static const font *const F[I18N_NFONTS] = { &F_XS, &F_SM, &F_MD, &F_MDB, &F_LG, &F_ROW, &F_XL, &F_NONE }; return F[i]->g; }
 /* b34: a pack whose advance is constant per font does not need to be looked up just to measure a line. The packs of
  * NOVALANG.BIN live in RAM, so only the Chinese engine overrides this (cn_hooks.c); here it is always "measure the
  * normal way". */

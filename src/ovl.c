@@ -52,7 +52,7 @@ static void setup(void)
                                   e_rec[5 + i] = hud_add(10, HUD_SLOT_FIXED, 144, 4, spr_rec, 0, 0, 0); hud_place(e_rec[5 + i], i * 144, SCR_H - 4); }
     for (int i = 0; i < 4; i++) { e_rec[10 + i] = hud_add(10, HUD_SLOT_FIXED, 4, 118, spr_rec, 0, 0, 0); hud_place(e_rec[10 + i], 0, 4 + i * 118);
                                   e_rec[14 + i] = hud_add(10, HUD_SLOT_FIXED, 4, 118, spr_rec, 0, 0, 0); hud_place(e_rec[14 + i], SCR_W - 4, 4 + i * 118); }
-    for (int i = 0; i < NREC; i++) if (e_rec[i]) { e_rec[i]->seq = 1; e_rec[i]->dirty = 0; }
+    for (int i = 0; i < NREC; i++) if (e_rec[i]) { e_rec[i]->seq = 1; e_rec[i]->dirty = 0; hud_set_force(e_rec[i], 1); }   /* b310: on top of the picture */
     for (int i = 0; i < NGUIDE; i++) { e_guide[i] = hud_add(20, HUD_SLOT_FIXED, 72, 2, spr_gh, 0, 0, 0); if (e_guide[i]) { e_guide[i]->seq = 1; e_guide[i]->dirty = 0; } }
     for (int i = 0; i < NDIM; i++) e_dim[i] = hud_add_solid(30, 4, 4, 0xffu);
     for (int i = 0; i < NSAFE; i++) e_safe[i] = hud_add_solid(31, 4, 4, 0xffu);
@@ -162,9 +162,14 @@ void ovl_tick(u32 now)
           else { e_chip->slot = HUD_SLOT_CHIP; e_chip->placed = 0; }
           hud_unlock(irq); chip_fixed = boot; if (!boot) hud_layout(); } }
     if ((e_chip->want != 0) != (k != 0)) hud_show(e_chip, k != 0);
-    /* recording frame */
-    int rf = cfg.rec_frame2 && p_recording();
-    for (int i = 0; i < NREC; i++) if (e_rec[i] && (e_rec[i]->want != 0) != rf) e_rec[i]->want = rf;
+    /* recording frame: the camera's recording flag can drop for a scan while it starts or stops, so hold the frame for
+     * 600 ms after the last time it read as recording (b310: it used to blink off for a frame or two) */
+    { static u32 rf_t0; static int rf_on;
+      int rec = cfg.rec_frame2 && p_recording();
+      if (rec) { rf_t0 = now; if (!rf_on) rf_on = 1; }
+      else if (rf_on && now - rf_t0 > 600u) rf_on = 0;
+      int rf = rf_on;
+      for (int i = 0; i < NREC; i++) if (e_rec[i] && (e_rec[i]->want != 0) != rf) e_rec[i]->want = rf; }
     /* frame guides, darkening outside them, safe area */
     guides_update(); dim_update(); safe_update();
     hud_tick(now);

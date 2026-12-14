@@ -25,7 +25,7 @@ int  ui_hit_find(int x, int y, int slop, int *kind);                 /* id under
 int  ui_hit_count(void); const uihit *ui_hit_get(int i);             /* debug overlay (host/sim.c) */
 int  ui_hit_rect(int id, int *x, int *y, int *w, int *h);
 enum { UI_BACK = 0x7f01, UI_PEEK = 0x7f02, UI_CLOSE = 0x7f03 };      /* top bar targets */
-void ui_topbar(const char *title, int back, int slim, const char *pill, int pressed_id, int peek, int close_on);
+void ui_topbar(const char *title, int back, int slim, const char *pill, int pressed_id, int peek, int close_on, int pct_on);
 void ui_button(int x, int y, int w, int h, const char *label, int primary, int focused, int pressed);
 void ui_chip(int x, int y, int w, int h, const char *label, int on, int focused, int pressed);
 void ui_switch(int rx, int cy, int k12);                             /* large toggle switch, knob at k (0..4096) */

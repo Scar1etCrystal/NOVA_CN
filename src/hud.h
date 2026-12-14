@@ -66,6 +66,10 @@ struct hud_elem {
     u32 yield_until;                      /* a native element covers the rect: do not draw before this tick */
     u32 n_yield;                          /* statistics */
     u32 solid;                            /* build 2: != 0 = the element is this one colour (no sprite read) */
+    u8  force;                            /* b310: compose even where the rect already holds firmware pixels. The
+                                           * ownership guard protects native UI, but cannot tell a native element from
+                                           * the live-view picture itself; an overlay lying on the picture (the
+                                           * recording frame) then yielded for ever. Set only for such overlays. */
 };
 
 typedef struct {
@@ -106,6 +110,8 @@ void hud_buffer_lost(u32 fb);             /* NOVA overwrote fb completely */
 hud_elem *hud_add(int id, int slot, int w, int h, u32 *spr0, u32 *spr1, hud_draw_fn draw, void *user);
 hud_elem *hud_add_solid(int id, int w, int h, u32 colour);   /* HUD_SLOT_FIXED, one colour, no sprite memory */
 void hud_show(hud_elem *e, int on);
+void hud_set_force(hud_elem *e, int on);  /* b310: 1 = skip the ownership guard (overlays that sit on the live-view
+                                           * picture). Placement is unaffected: hud_place still keeps it on screen. */
 void hud_invalidate(hud_elem *e);         /* content changed: redraw (draw callback) at the next hud_tick */
 void hud_place(hud_elem *e, int x, int y);/* for HUD_SLOT_FIXED */
 void hud_tick(u32 now_ms);                /* NOVA task, every 10..30 ms: visibility, layout re-flow, redraw, front-buffer write */

@@ -42,6 +42,7 @@ void  p_block_flip(int on);
 int   p_plain_shooting(void);                                /* 1 = the camera shows its plain recording screen (no menu, no playback) */
 void  p_state_text(int what, char *dst);                     /* 0 mode, 1 shutter, 2 aperture, 3 EC, 4 shots/rec time, 5 clock */
 int   p_recording(void); int p_battery_bars(void);
+int   p_battery_pct(void);                                   /* b323: 0..100 from the ADC copy, -1 = unknown */
 void *p_scratch(u32 *len);                                   /* large work buffer (the band buffer); valid only between frames, NOVA task */
 int   p_arena_free(void);                                    /* 1 = the big work memory is ours to use: plain live view, not recording */
 int   p_ip_hook(int on);                                     /* install / remove the image-processing push hook; returns state */

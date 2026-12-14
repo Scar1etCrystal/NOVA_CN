@@ -289,7 +289,7 @@ static void glyph_chev(int cx, int cy, int r, int left, u32 c)
 }
 /* the top bar: [< Back]  Title ............  pill  clock  battery  [eye] [x].  Targets are 120 x 84 (back), 106 x 84 (peek,
  * close), the visible buttons 92 / 56 x 44.  slim = the shelf / detail look (small caps title, 36 px art row) */
-void ui_topbar(const char *title, int back, int slim, const char *pill, int pressed_id, int peek, int close_on)
+void ui_topbar(const char *title, int back, int slim, const char *pill, int pressed_id, int peek, int close_on, int pct_on)
 {
     int by = slim ? 4 : 10, bh = slim ? 40 : 44, x0 = 24;
     if (back) {
@@ -313,6 +313,12 @@ void ui_topbar(const char *title, int back, int slim, const char *pill, int pres
     char clock[24]; clock[0] = 0; p_state_text(5, clock);
     { int bars = p_battery_bars(); if (bars >= 0) { int pct = bars >= 3 ? 100 : bars * 33, x = rx - 25, y = by + bh / 2 - 6; u32 c = pct <= 10 ? C_RED : pct <= 33 ? C_ACCENT : C_TEXT2;
         g_rframe(x, y, 22, 12, 3, 1, ui_gray(120)); g_fill(x + 22, y + 4, 2, 4, ui_gray(120)); int w = pct <= 0 ? 0 : 2 + pct * 16 / 100; if (w) g_rrect(x + 2, y + 2, w, 8, 1, c); rx -= 25 + 12; } }
+    if (pct_on) {                                     /* b323: the digits the three-step icon cannot show */
+        int pv = p_battery_pct();
+        if (pv >= 0) { char t[8];
+            if (pv >= 100) { t[0] = '1'; t[1] = '0'; t[2] = '0'; t[3] = '%'; t[4] = 0; }
+            else { t[0] = (char)('0' + pv / 10); t[1] = (char)('0' + pv % 10); t[2] = '%'; t[3] = 0; }
+            int w = g_textb_r(&F_XS, rx, by + bh / 2 + 5, t, pv <= 10 ? C_RED : C_TEXT2, 0); rx -= w + 10; } }
     if (clock[0]) rx -= g_textb_r(&F_MDB, rx, by + bh / 2 + 7, clock, C_TEXT2, 0) + 14;
     if (pill && *pill && !slim) {
         int lim = rx - (back ? 124 : 24) - (title ? g_textb_w(&F_LG, title, 0) : 0) - 60, w = g_textb_w(&F_XS, pill, 16); if (w > lim) w = lim;

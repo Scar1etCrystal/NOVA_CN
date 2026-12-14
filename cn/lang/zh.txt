@@ -491,8 +491,8 @@ Hidden quality
 = 隐藏画质
 
 # pages.c:187
-Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off
-= 隐藏的编码模式（MP4）。录制正常；片段可在电脑上播放，相机内不能。关机前请改回相机菜单
+Hidden encoder modes (MP4, AAC audio). Clips play in the camera and on a computer. Set back to Camera menu before power-off
+= 隐藏编码模式（MP4，AAC 音频）。视频可在机内与电脑正常播放。关机前请切回“相机菜单”
 
 # pages.c:188
 4K bitrate (experimental)
@@ -603,24 +603,12 @@ Stock
 = 原厂
 
 # pages.c:215
-S9 colours
-= S9 配色
-
-# pages.c:215
 + flat images
 = + 扁平图标
 
 # pages.c:215
 + black background
 = + 黑色背景
-
-# pages.c:215
-+ typeface
-= + 字体
-
-# pages.c:215
-Full S9 (rows)
-= 完整 S9（行）
 
 # pages.c:216
 Lumix yellow
@@ -689,30 +677,6 @@ Language
 # pages.c:227
 Auto follows the camera's language. Translations come from NOVALANG.BIN on the card; without it NOVA stays in English
 = 自动跟随相机语言。译文来自卡上的 NOVAZH.BIN；没有则 NOVA 保持英文
-
-# pages.c:229
-Menu style
-= 菜单样式
-
-# pages.c:229
-Lumix S9: a short MENU press opens one S9-style menu for camera settings and NOVA; holding MENU still opens this NOVA menu
-= Lumix S9：短按 MENU 打开一个 S9 风格菜单（相机设置 + NOVA）；长按 MENU 仍是这个 NOVA 菜单
-
-# pages.c:230
-S9 menu guide line
-= S9 菜单引导线
-
-# pages.c:230
-Soft keys at the bottom of the S9 menu (off = exact S9 row pitch)
-= S9 菜单底部的软按键（关闭 = 精确的 S9 行距）
-
-# pages.c:231
-S9 selection colour
-= S9 选中颜色
-
-# pages.c:231
-Yellow as in the S9 manual art (default) or the amber of the real S9 screen
-= 如 S9 说明书配图的黄色（默认），或真机屏幕的琥珀色
 
 # pages.c:233
 Accent colour
@@ -785,22 +749,6 @@ Reset NOVA settings
 # pages.c:256
 Every NOVA setting back to its default and switched off; deletes NOVA.CFG
 = 所有 NOVA 设置恢复默认并关闭；删除 NOVA.CFG
-
-# pages.c:257
-USB webcam
-= USB 摄像头
-
-# pages.c:257
-Streams the camera picture over USB to the GX80 Webcam app on the PC
-= 通过 USB 把相机画面推流到电脑上的 GX80 Webcam 程序
-
-# pages.c:258
-Webcam: camera HUD (experimental)
-= 摄像头：相机 HUD（实验）
-
-# pages.c:258
-Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode
-= 把相机的 HDMI 屏显信息加到摄像头画面。实验性：几秒后可能断流。不带 HUD 是稳定模式
 
 # pages.c:262
 1.2 + loader v6
@@ -1890,262 +1838,6 @@ Yes, go ahead
 <  >  STEP   ·   SET  DONE
 = <  >  步进   ·   SET  完成
 
-# s9menu.c:281
-Real Time LUT
-= 实时 LUT
-
-# s9menu.c:282
-Add
-= 添加
-
-# s9menu.c:282
-Sorting
-= 排序
-
-# s9menu.c:282
-Delete
-= 删除
-
-# s9menu.c:282
-Display from My Menu
-= 从我的菜单显示
-
-# s9menu.c:303
-Image Quality
-= 图像质量
-
-# s9menu.c:305
-Flash
-= 闪光灯
-
-# s9menu.c:306
-Others (Photo)
-= 其它（照片）
-
-# s9menu.c:307
-Image Format
-= 图像格式
-
-# s9menu.c:309
-Others (Video)
-= 其它（视频）
-
-# s9menu.c:310
-Focus/Shutter
-= 对焦/快门
-
-# s9menu.c:311
-Operation
-= 操作
-
-# s9menu.c:312
-(Photo)
-= （照片）
-
-# s9menu.c:313
-(Video)
-= （视频）
-
-# s9menu.c:314
-Lens
-= 镜头
-
-# s9menu.c:316
-Monitor
-= 显示屏
-
-# s9menu.c:317
-IN/OUT
-= 输入/输出
-
-# s9menu.c:318
-Setting
-= 设置
-
-# s9menu.c:319
-Playback Mode
-= 回放模式
-
-# s9menu.c:320
-Process Image
-= 处理图像
-
-# s9menu.c:321
-Delete Info
-= 删除信息
-
-# s9menu.c:322
-Edit Image
-= 编辑图像
-
-# s9menu.c:323
-Others
-= 其它
-
-# s9menu.c:323
-Playback
-= 回放
-
-# s9menu.c:354
-Page 1
-= 第 1 页
-
-# s9menu.c:354
-Page 2
-= 第 2 页
-
-# s9menu.c:354
-Page 3
-= 第 3 页
-
-# s9menu.c:357
-Edit My Menu
-= 编辑我的菜单
-
-# s9menu.c:396
-Photo
-= 照片
-
-# s9menu.c:396
-Foto
-= 照片
-
-# s9menu.c:396
-Personal.
-= 自定义
-
-# s9menu.c:396
-Setup
-= 设置
-
-# s9menu.c:396
-My Menu
-= 我的菜单
-
-# s9menu.c:396
-Mio menu
-= 我的菜单
-
-# s9menu.c:396
-Play
-= 回放
-
-# s9menu.c:526
-Not available while recording
-= 录制时不可用
-
-# s9menu.c:527
-This item cannot be set in the current mode
-= 当前模式下无法设置此项
-
-# s9menu.c:528
-This function is not available
-= 此功能不可用
-
-# s9menu.c:614
-Not available yet
-= 暂不可用
-
-# s9menu.c:636
-This item cannot be registered
-= 此项无法注册
-
-# s9menu.c:638
-Registered in My Menu
-= 已注册到我的菜单
-
-# s9menu.c:638
-Already registered
-= 已注册
-
-# s9menu.c:638
-My Menu is full (23 items)
-= 我的菜单已满（23 项）
-
-# s9menu.c:654
-Nothing to sort
-= 没有可排序的项
-
-# s9menu.c:655
-My Menu is empty
-= 我的菜单为空
-
-# s9menu.c:691
-Order changed
-= 顺序已更改
-
-# s9menu.c:692
-Delete this menu item?
-= 删除此菜单项？
-
-# s9menu.c:693
-Delete Item
-= 删除项
-
-# s9menu.c:693
-Delete all My Menu items?
-= 删除我的菜单全部项？
-
-# s9menu.c:739
-Film stocks and looks on a shelf:\nload one, then fine-tune it
-= 胶片与风格陈列在架上：\n载入一款，再做微调
-
-# s9menu.c:740
-Apply a 3D LUT in the camera's\nown colour stage
-= 在相机自身的色彩环节里\n套用 3D LUT
-
-# s9menu.c:914
-Add to My Menu
-= 添加到我的菜单
-
-# s9menu.c:952
-No menu registered
-= 未注册菜单
-
-# s9menu.c:952
-No items
-= 无项目
-
-# s9menu.c:971
-DISP.
-= DISP.
-
-# s9menu.c:971
-Help
-= 帮助
-
-# s9menu.c:972
-MENU/SET
-= MENU/SET
-
-# s9menu.c:972
-Register
-= 注册
-
-# s9menu.c:974
-Enter
-= 进入
-
-# s9menu.c:1048
-Yes
-= 是
-
-# s9menu.c:1048
-No
-= 否
-
-# s9menu.c:1063
-Delete All
-= 全部删除
-
-# s9menu.c:1078
-Drop here
-= 放这里
-
-# s9menu.c:1078
-Select item
-= 选择项目
-
 # feat.c:64
 Look file from the card
 = 卡上的风格文件
@@ -2358,53 +2050,9 @@ Synchro Scan on (Creative Video)
 SS 
 = 快门 
 
-# feat.c:529
-USB webcam stopping
-= USB 摄像头正在停止
-
-# feat.c:530
-USB webcam is stopping
-= USB 摄像头正在停止
-
-# feat.c:533
-USB webcam: busy state
-= USB 摄像头：忙
-
-# feat.c:533
-USB webcam: Wi-Fi live view is running
-= USB 摄像头：Wi-Fi 实时取景运行中
-
-# feat.c:533
-USB webcam: firmware callbacks differ, not started
-= USB 摄像头：固件回调不符，未启动
-
-# feat.c:533
-USB webcam: no live-view capture (recording mode needed)
-= USB 摄像头：无法取实时画面（需录像模式）
-
-# feat.c:533
-USB webcam: only in plain live view, not recording
-= USB 摄像头：仅在普通实时取景下，不能录制
-
-# feat.c:533
-USB webcam: configuration refused
-= USB 摄像头：配置被拒
-
-# feat.c:534
-USB webcam on
-= USB 摄像头开
-
 # feat.c:539
 Running  
 = 运行 
-
-# feat.c:539
- frames
-=  帧
-
-# feat.c:540
-Stopping
-= 正在停止
 
 # feat.c:541
 Off  (error 
@@ -2623,384 +2271,8 @@ Auto (camera)
 = 自动（相机）
 
 # s9names.inc
-AF Assist Light
-= AF 辅助灯
-
-# s9names.inc
-AF/AE Lock Hold
-= AF/AE 锁定保持
-
-# s9names.inc
-Add/Delete Info.
-= 添加/删除信息
-
-# s9names.inc
-Aspect Ratio
-= 画面比例
-
-# s9names.inc
-Auto Review
-= 自动预览
-
-# s9names.inc
-Beep
-= 提示音
-
-# s9names.inc
-Blinking Highlights
-= 高光闪烁
-
-# s9names.inc
-Burst Shot Setting
-= 连拍设置
-
-# s9names.inc
-Card Format
-= 格式化卡
-
-# s9names.inc
-Card/File
-= 卡/文件
-
-# s9names.inc
-Clock Set
-= 时钟设置
-
-# s9names.inc
-Color Space
-= 色彩空间
-
-# s9names.inc
-Constant Preview
-= 常亮预览
-
-# s9names.inc
-Continuous AF
-= 连续 AF
-
-# s9names.inc
-Delete Confirmation
-= 删除确认
-
-# s9names.inc
-Dial Set.
-= 拨盘设置
-
-# s9names.inc
-Diffraction Compensation
-= 衍射补偿
-
-# s9names.inc
-Expo.Meter
-= 曝光计
-
-# s9names.inc
-Exposure Comp. Reset
-= 曝光补偿重置
-
-# s9names.inc
-Exposure Mode
-= 曝光模式
-
-# s9names.inc
-Extended ISO
-= 扩展 ISO
-
-# s9names.inc
-Eye Sensor
-= 眼传感器
-
-# s9names.inc
-File Number Reset
-= 文件编号重置
-
-# s9names.inc
-Filter Settings
-= 滤镜设置
-
-# s9names.inc
-Firmware Version
-= 固件版本
-
-# s9names.inc
-Flash Setting
-= 闪光灯设置
-
-# s9names.inc
-Flicker Decrease (Video)
-= 闪烁抑制（视频）
-
-# s9names.inc
-Fn Button Set
-= Fn 按钮设置
-
-# s9names.inc
-Focus Mode
-= 对焦模式
-
-# s9names.inc
-Focus Peaking
-= 峰值对焦
-
-# s9names.inc
-Focus/Shutter Priority
-= 对焦/快门优先
-
-# s9names.inc
-HDMI Connection
-= HDMI 连接
-
-# s9names.inc
-Half-Press Shutter
-= 半按快门
-
-# s9names.inc
-Histogram
-= 直方图
-
-# s9names.inc
-ISO Increments
-= ISO 步长
-
-# s9names.inc
-ISO Sensitivity (photo)
-= ISO 感光度（照片）
-
-# s9names.inc
-Image Stabilizer
-= 图像稳定器
-
-# s9names.inc
-Lens / Others
-= 镜头/其它
-
-# s9names.inc
-Level Gauge Adjust.
-= 水平仪校准
-
-# s9names.inc
-Live Cropping
-= 实时裁切
-
-# s9names.inc
-MF Assist
-= MF 辅助
-
-# s9names.inc
-MF Guide
-= MF 引导
-
-# s9names.inc
-Menu Background
-= 菜单背景
-
-# s9names.inc
-Menu Information
-= 菜单信息
-
-# s9names.inc
-Menu Resume
-= 菜单记忆
-
-# s9names.inc
-Metering Mode
-= 测光模式
-
-# s9names.inc
-Monitor / Display
-= 显示屏/显示
-
-# s9names.inc
-Monitor / Display (Photo)
-= 显示屏/显示（照片）
-
-# s9names.inc
-Monitor / Display (Video)
-= 显示屏/显示（视频）
-
-# s9names.inc
-Monitor Backlight
-= 显示屏背光
-
-# s9names.inc
-Monitor Frame Rate
-= 显示屏帧率
-
-# s9names.inc
-Monitor Settings
-= 显示屏设置
-
-# s9names.inc
-Monochrome Live View
-= 黑白实时取景
-
-# s9names.inc
-Photo Grid Line
-= 照片网格线
-
-# s9names.inc
-Photo Style
-= 照片风格
-
-# s9names.inc
-Picture Mode in Rec.
-= 拍摄中的图像模式
-
-# s9names.inc
-Picture Quality
-= 图像质量
-
-# s9names.inc
-Picture Size
-= 图像尺寸
-
-# s9names.inc
-Picture Sort
-= 图像排序
-
-# s9names.inc
-Pinpoint AF Setting
-= 精确定点 AF 设置
-
-# s9names.inc
-Pixel Refresh
-= 像素刷新
-
-# s9names.inc
-Power Save Mode
-= 省电模式
-
-# s9names.inc
-Power Zoom Lens
-= 电动变焦镜头
-
-# s9names.inc
-Protect
-= 保护
-
-# s9names.inc
-Q.MENU Settings
-= Q.MENU 设置
-
-# s9names.inc
-Quick AF
-= 快速 AF
-
-# s9names.inc
-RAW Processing
-= RAW 处理
-
-# s9names.inc
 Rating
 = 评分
-
-# s9names.inc
-Rec Quality
-= 录制质量
-
-# s9names.inc
-Rec. File Format
-= 录制文件格式
-
-# s9names.inc
-Red-Eye Removal
-= 红眼消除
-
-# s9names.inc
-Reset
-= 重置
-
-# s9names.inc
-Resize
-= 调整尺寸
-
-# s9names.inc
-Rotate
-= 旋转
-
-# s9names.inc
-Rotate Disp.
-= 旋转显示
-
-# s9names.inc
-Save to Custom Mode
-= 保存到自定义模式
-
-# s9names.inc
-Self Timer
-= 自拍定时
-
-# s9names.inc
-Sensor Cleaning
-= 传感器清洁
-
-# s9names.inc
-Shutter AF
-= 快门 AF
-
-# s9names.inc
-Shutter Delay
-= 快门延迟
-
-# s9names.inc
-Silent Mode
-= 静音模式
-
-# s9names.inc
-Slide Show
-= 幻灯片播放
-
-# s9names.inc
-Sound Rec Level Adj.
-= 录音电平调整
-
-# s9names.inc
-Sound Rec Level Disp.
-= 录音电平显示
-
-# s9names.inc
-Stop Motion Video
-= 定格动画
-
-# s9names.inc
-Time Lapse Video
-= 延时视频
-
-# s9names.inc
-Time Lapse/Animation
-= 延时/动画
-
-# s9names.inc
-Time Zone
-= 时区
-
-# s9names.inc
-Touch Settings
-= 触摸设置
-
-# s9names.inc
-Video Divide
-= 视频分割
-
-# s9names.inc
-Viewfinder Settings
-= 取景器设置
-
-# s9names.inc
-Vignetting Comp.
-= 暗角补偿
-
-# s9names.inc
-Wind Cut
-= 风噪削减
-
-# s9names.inc
-Wind Noise Canceller
-= 风噪消除
-
-# s9names.inc
-i.Dynamic Range
-= i.动态范围
 
 # filmdb.c:102  shelf_names[] -- hard-coded upper case, only ever reaches tr() at the draw call
 FAVS
@@ -3061,12 +2333,6 @@ Support funds the next build.
 = 你的赞赏会用于后续开发与测试
 
 # pages.c / splash.c / shutsnd.c: Custom shutdown splash & shutter sound
-Custom splash & sound
-= 自定义画面与声音
-
-Configure custom shutdown splash and multi-slot shutter sounds
-= 管理关机画面与多组自定义快门声
-
 Shutdown splash
 = 关机画面
 
@@ -3365,3 +2631,12 @@ Film halation
 
 2D CineStill-style warm crimson-orange highlight halation on JPEG photos (RAW untouched; works with or without grain)
 = 在 JPEG 照片高光与红色霓虹边缘叠加真·2D 红橙色电影卷光晕（不影响 RAW，可独立于颗粒开启）
+# Personalization / Starred / Hidden quality Open Gate conflict
+Personalization
+= 个性化
+
+Starred
+= 已收藏
+
+Hidden quality: switch Open gate off first
+= 隐藏画质：请先关闭开放快门

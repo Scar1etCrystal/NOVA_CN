@@ -126,7 +126,9 @@ static int owner(hud_elem *e, u32 fb, int b, int x, int y, int w, int h)
 static void erase_in(hud_elem *e, u32 fb, int b)
 {
     if (!e->bw[b]) return;
-    if (owner(e, fb, b, e->bx[b], e->by[b], e->bw[b], e->bh[b]) == OWN_OURS) rows_write(fb, e->bx[b], e->by[b], e->bw[b], 0, e->bh[b], 0, 0, 0, 0);
+    /* b310: a forced element sits on live-view pixels, so its own hash can never match again (the picture moved under
+     * it). Clear it unconditionally: 0 is fully transparent, so the firmware's picture shows through until it repaints. */
+    if (e->force || owner(e, fb, b, e->bx[b], e->by[b], e->bw[b], e->bh[b]) == OWN_OURS) rows_write(fb, e->bx[b], e->by[b], e->bw[b], 0, e->bh[b], 0, 0, 0, 0);
     e->bw[b] = 0; e->bunk[b] = 0;
 }
 /* hook path: whole element in one go (GPU idle, buffer not displayed) */
@@ -135,7 +137,7 @@ static void compose_in(hud_elem *e, u32 fb, int b, u32 now)
     int show = e->want && e->placed && (int)(now - e->yield_until) >= 0;
     if (e->bw[b] && (!show || e->bx[b] != e->x || e->by[b] != e->y || e->bw[b] != e->w || e->bh[b] != e->h)) erase_in(e, fb, b);
     if (!show) return;
-    int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
+    int o = e->force ? OWN_FREE : owner(e, fb, b, e->x, e->y, e->w, e->h);   /* b310: no hash pass for forced elements */
     if (o == OWN_NATIVE) { e->yield_until = now + 250; e->n_yield++; ST.yields++; e->bw[b] = 0; return; }
     u32 k = e->pub & 1; const u32 *s = e->spr[k];
     u32 sq = e->seq;
@@ -236,7 +238,7 @@ static void task_write(hud_elem *e, u32 now)
     if (!show) return;
     if (e->bw[b] && e->bseq[b] == e->seq && e->bx[b] == e->x && e->by[b] == e->y) return;   /* already current */
     /* 2. ownership check (read-only, no lock: the hook never writes the displayed buffer) */
-    int o = owner(e, fb, b, e->x, e->y, e->w, e->h);
+    int o = e->force ? OWN_FREE : owner(e, fb, b, e->x, e->y, e->w, e->h);   /* b310: no hash pass for forced elements */
     if (o == OWN_NATIVE) { e->yield_until = now + 250; e->n_yield++; ST.yields++; return; }
     if (swaps != s0) return;
     /* 3. write in chunks; each chunk under the lock with IRQs off; abort if a swap happened */
@@ -415,6 +417,7 @@ hud_elem *hud_add(int id, int slot, int w, int h, u32 *spr0, u32 *spr1, hud_draw
     return e;
 }
 void hud_show(hud_elem *e, int on) { if (e) { e->want = on ? 1 : 0; e->dirty = 1; } }
+void hud_set_force(hud_elem *e, int on) { if (e) e->force = on ? 1 : 0; }
 void hud_invalidate(hud_elem *e) { if (e) e->dirty = 1; }
 void hud_place(hud_elem *e, int x, int y) { if (e) { e->x = x & ~(HUD_ALIGN - 1); e->y = y; e->placed = e->x >= 0 && e->y >= 0 && e->x + e->w <= SCR_W && e->y + e->h <= SCR_H; } }
 void hud_set_sync(int on) { sync_on = on ? 1 : 0; }

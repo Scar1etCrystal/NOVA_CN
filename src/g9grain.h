@@ -36,7 +36,7 @@ int  g9g_band_step(const u8 *src, u8 *dst, u32 w, u32 h, u32 stride, int level, 
 u32  g9g_noise_index(u32 seed, u32 nx, u32 ny);
 void g9g_gauss_table(int sigma, u8 *t1024);
 void g9g_chroma_band(const u8 *src_y, const u8 *src_c, u8 *dst_c, u32 w, u32 h, u32 stride, int fmt, int level, int cls, u32 seed);
-void g9g_halation_band(const u8 *src_y, const u8 *src_c, u8 *dst_y, u8 *dst_c, u32 w, u32 h, u32 stride, int fmt, int level, int is_bw, int cont_top);
+void g9g_halation_band(const u8 *src_y, const u8 *src_c, u8 *dst_y, u8 *dst_c, u32 w, u32 h, u32 stride, int fmt, int level, int is_bw, u32 row0, u32 H, const u8 *full_y, const u8 *full_c);
 void g9g_stamp_band(u8 *dst_y, u8 *dst_c, u32 w, u32 h, u32 stride, int fmt, u32 W, u32 H, u32 row0, int style, int yr, int mon, int day);
 
 #ifndef G9G_HOST

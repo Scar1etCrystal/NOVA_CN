@@ -61,7 +61,7 @@ sites = {a: w for a, w in sites.items() if a < 0x920000 or not all(x.endswith(':
 # sites introduced after the run-time journal existed (b18+) are restored by the journal and repaired by their own
 # code at start (e.g. feat.c ql_install: references still pointing into NOVA go back to stock); keeping them out keeps
 # the dispatcher inside its 2 KiB
-JOURNAL_ONLY = ('feat.c:QL_REF_CODE', 'feat.c:QV_LIT0', 'feat.c:QV_LIT1', 'feat.c:QV_CMP',
+JOURNAL_ONLY = ('feat.c:QL_REF_CODE', 'feat.c:QV_LIT0', 'feat.c:QV_LIT1', 'feat.c:QV_CMP', 'feat.c:QV_PRO',
                 'peaking.c:PEAK_SITE', 'level.c:LEVEL_SITE')
 sites = {a: w for a, w in sites.items() if not all(x in JOURNAL_ONLY for x in w)}
 why = sites; sites = sorted(sites)

@@ -7,7 +7,6 @@
 #include "native.h"
 #include "hud.h"
 #include "disp.h"                                   /* night 4: display ownership */
-#include "usbcam.h"
 #include "can.h"
 #include "fwid.h"                                  /* port13: firmware identity (v1.2 / v1.3 builds) */
 #include "g9ports.h"   /* G9P */
@@ -400,6 +399,35 @@ int p_touch_enable(int on)
 int p_plain_shooting(void) { return st_ui_app() == 1 && st_ui_screen() == 0x1001; }      /* the menu-level byte keeps its last value: not usable (seen on camera) */
 int p_recording(void) { return st_recording(); }
 int p_battery_bars(void) { return st_battery_bars(); }
+/* b323: battery percentage for the home bar (the icon alone only has three steps). The number comes from the ADC
+ * copy at U 0x40a00 (u16, 10 mV units; the same fixed address in v1.2 and v1.3), on a two-cell Li-ion curve for the
+ * DMW-BLG10 kept in 10 mV units so it stays integer-only: 3.30 V/cell -> 0 %, 3.75 V -> 50 %, 4.15 V -> 100 %.
+ * The camera's own bar code clamps the result, so the digits never contradict the icon beside them. */
+static int batt_pct_curve(int v)
+{
+    static const unsigned short cv[11] = {330, 345, 355, 365, 370, 375, 380, 385, 395, 405, 415};
+    static const unsigned char cp[11] = {  0,   5,  12,  25,  35,  50,  65,  75,  88,  96, 100};
+    int cell = v >> 1, i;
+    if (cell <= cv[0]) return 0;
+    if (cell >= cv[10]) return 100;
+    for (i = 0; i < 10; i++) if (cell < cv[i + 1])
+        return cp[i] + (cell - cv[i]) * (cp[i + 1] - cp[i]) / (cv[i + 1] - cv[i]);
+    return 100;
+}
+int p_battery_pct(void)
+{
+    static const unsigned char lo3[3] = {67, 34, 1}, hi3[3] = {100, 66, 33};
+    int code = st_battery_code_raw(), pct, lo, hi, v;
+    if (code < 1 || code > 6) return -1;                  /* 0 / 7 = unknown, the icon hides too */
+    if (code >= 4) return 0;                              /* 4 / 5 / 6 = empty, 5 / 6 start the shutdown */
+    lo = lo3[code - 1]; hi = hi3[code - 1];
+    v = ST_R16(0x00040a00u);
+    if (v < 620 || v > 900) v = st_battery_10mv();        /* second source: the task-14 struct copy */
+    pct = (v < 620 || v > 900) ? (lo + hi) / 2 : batt_pct_curve(v);
+    if (pct < lo) pct = lo;
+    if (pct > hi) pct = hi;
+    return pct;
+}
 void p_state_text(int what, char *d)
 {
     d[0] = 0;
@@ -556,7 +584,7 @@ int feat_boot_chip_pending(void);
 static void boot_pump(void) { if (feat_boot_chip_pending()) {   /* b19: also before the HUD composes (installs it) */ for (int i = 0; i < 3; i++) { ovl_tick(sys_ticks()); boot_led_tick(sys_ticks()); dly_tsk(30); } } }   /* let the GUI task present a frame of the chip */
 void nova_boot_stamp(int id)               /* b28: bring-up split timings, as B2 diag events (read over USB by nova_diag.py).
                                             * ids: 0 g_init  1 feat_defaults  2 luts_scan  3 user_looks_scan  4 feat_load
-                                            *      5 i18n+ucam  6 pages_init  7 chip frame  8 disp_reset+hud  9 key hook
+                                            *      5 i18n       6 pages_init  7 chip frame  8 disp_reset+hud  9 key hook
                                             *     10 pack read done (inside luts_scan, before the card scan)
                                             *     11 LUT index file used   12 index missed (pack read in full)
                                             * b28b: written into the existing nova_diag event ring (offset 60, 32 x 8 bytes) -
@@ -630,7 +658,7 @@ static void nova_task(u32 exinf)
     if (!nova_running()) { for (;;) { S.loops++; S.heartbeat = 0; mailbox_service(); boot_led_tick(sys_ticks()); dly_tsk(50); } }   /* skipped / safe start: PC mailbox only */
     u32 last_draw = 0; int was_open = 0, dirty = 1; int up_marked = 0; u32 up_p0 = hud_get_stats()->presents, up_t0 = sys_ticks();   /* b19: bring-up done (features applied) */
     for (;;) {
-        S.loops++; S.heartbeat = 0; mailbox_service(); { extern void step_max(int, u32); u32 tu = sys_ticks(); ucam_poll(); step_max(6, tu); } (void)nova_fs_ok();   /* b20: tracks recording ends for the file gate */          /* USB webcam: host commands, deferred stop (map/webcam.md) */
+        S.loops++; S.heartbeat = 0; mailbox_service(); { extern void step_max(int, u32); u32 tu = sys_ticks(); step_max(6, tu); } (void)nova_fs_ok();   /* b20: tracks recording ends for the file gate */
         u32 now = sys_ticks();
         /* 4. b19: the start counts as good once bring-up is over and the main loop has run UP_SETTLE_MS with the HUD composing
          * (or UP_SETTLE_MAX_MS without it, e.g. a start in playback): a crash-loop can only come from the bring-up (hooks

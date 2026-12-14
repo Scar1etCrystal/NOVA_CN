@@ -3,7 +3,7 @@
 #include "plat.h"
 #include "assets.h"
 #define NOVA_LANG_MAX 19                 /* cfg.lang: 0 = follow the camera, 1.. = i18n.c LANGS[] (1 English) */
-#define I18N_NFONTS 8                    /* glyph packs per language: F_XS F_SM F_MD F_MDB F_LG F_ROW F_XL F_S9L */
+#define I18N_NFONTS 8                    /* glyph packs per language: F_XS F_SM F_MD F_MDB F_LG F_ROW F_XL (8th pack: unused since the S9 menu was removed) */
 #define I18N_DIRENT 44                   /* NOVALANG.BIN directory entry: code[4], offset u32, size u32, name[32] */
 const char *tr(const char *en);
 const glyph *i18n_glyph(const font *f, unsigned cp, const u8 **blob);   /* a letter from the language's glyph pack, or 0 */

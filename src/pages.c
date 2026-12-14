@@ -201,7 +201,7 @@ static const char *inf_sshz(item *it) { (void)it; static char b[20]; b[0] = 0; c
 extern int og_uv; void og_uv_changed(void);
 static void uv_changed(item *it) { (void)it; og_uv_changed(); }
 static item it_video[] = {
- {"Hidden quality", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.vq, VQN, N(VQN), 0,0,0,0, video_changed, 0, "Hidden encoder modes (MP4). Records fine; clips play on a computer, not in the camera. Set back to Camera menu before power-off", 0},
+ {"Hidden quality", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.vq, VQN, N(VQN), 0,0,0,0, video_changed, 0, "Hidden encoder modes (MP4, AAC audio). Clips play in the camera and on a computer. Set back to Camera menu before power-off", 0},
  {"4K bitrate (experimental)", IT_CHOICE, FL_EXP, IC_SPEED, &cfg.br4k, BR4K, N(BR4K), 0,0,0,0, video_changed, 0, "4K modes incl. 4K 24p and open gate: encoder target raised; needs a V60+ card. Experimental: may stop or block recording (then set Camera, or pull the battery). Camera at every start", 0},
  {"Open gate", IT_CHOICE, FL_EXP, IC_ASPECT_RATIO, &cfg.open_gate, GATE, N(GATE), 0,0,0,0, video_changed, 0, "Rec Quality 4K 24p + Aspect Ratio 4:3: 3328x2496 24p from the full sensor height (crop 1.11). Not with 4K Photo", 0},
  {"4K 24p", IT_CHOICE, FL_EXP, IC_MOVIE_FILTER, &cfg.c24, C24, N(C24), 0,0,0,0, video_changed, 0, "Set Rec Quality 4K 24p first. 24.00p crop, or 23.98/24.00p full width (Aspect Ratio 16:9). Not with Open gate / Hidden quality", 0},
@@ -213,15 +213,10 @@ static item it_video[] = {
 static const char *const GUIDES[] = {"Off", "2.39:1", "2:1", "1.85:1", "16:9", "4:3", "1:1", "4:5", "9:16"};
 static const char *const DIM[] = {"Off", "20%", "40%", "60%", "80%", "Black"};
 static const char *const SAFE[] = {"Off", "90% (action)", "80% (title)"};
-static const char *const LEVEL_SIZES[] = {"Stock", "Compact", "Mini"};
-static void level_changed(item *it) { (void)it; level_apply(); menu_toast(level_status(), 1800); }
 static item it_over[] = {
  {"Frame guide", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.guides, GUIDES, N(GUIDES), 0,0,0,0, 0, 0, "Cinema and social-format frame lines over live view", 0},
  {"Outside the frame", IT_CHOICE, FL_NEW, IC_VIGNETTE, &cfg.guide_dim, DIM, N(DIM), 0,0,0,0, 0, 0, "Darkens the area the frame guide crops away. Tiles that would cover camera info leave a gap there", 0},
  {"Safe area", IT_CHOICE, FL_NEW, IC_CROP_FREE, &cfg.safe, SAFE, N(SAFE), 0,0,0,0, 0, 0, "Broadcast safe-area frame inside the picture (thirds and centre mark: use the camera's Guide Line / Center Marker)", 0},
- {"Level gauge", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
- {"Level size", IT_CHOICE, FL_NEW, IC_TUNE, &level_cfg_size, LEVEL_SIZES, N(LEVEL_SIZES), 0,0,0,0, level_changed, 0, "Shrinks the electronic level gauge lines and pitch bars", 0},
- {"Hide level backdrop", IT_TOGGLE, FL_NEW, IC_VISIBILITY, &level_cfg_nobg, 0,0, 0,0,0,0, level_changed, 0, "Removes the semi-transparent dark backdrop behind the electronic level gauge (Off by default)", 0},
 };
 static item it_expo[] = {
  G9P_EXPO_ITEMS,   /* G9P */
@@ -242,9 +237,11 @@ static item it_focus[] = {
  {"Focus peaking boost", IT_SUB, FL_EXP, IC_FILTER_CENTER_FOCUS, 0, 0,0, 0,0,0,0, 0, &pg_peaking, "Hardware VOU peaking sensitivity and custom colour (zero CPU overhead)", inf_peaking},
 };
 static const char *const THEMES[] = {"Lumix yellow", "Leica red", "Teal", "Mono"};
+static const char *const LEVEL_SIZES[] = {"Stock", "Compact", "Mini"};
 static const char *const SPLASH_HOLDS[] = {"Default", "0.5 s", "1.0 s", "1.5 s", "2.0 s"};
 static const char *const SHUTSND_SLOTS[] = {"Sound 1", "Sound 2", "Sound 3", "Sound 4", "Sound 5"};
 static const char *const SHUTSND_LOUD[] = {"Low", "Medium", "High", "Max"};
+static void level_changed(item *it) { (void)it; level_apply(); menu_toast(level_status(), 1800); }
 static void splash_changed(item *it)
 {
     (void)it;
@@ -283,8 +280,9 @@ static const char *inf_shutsnd(item *it) { (void)it; return shutsnd_info(); }
 static item it_disp[] = {
  {"Accent colour", IT_CHOICE, 0, IC_PALETTE, &cfg.theme, THEMES, N(THEMES), 0,0,0,0, theme_changed, 0, 0, 0},
  G9P_DISP_ITEMS,   /* G9P */
-};
-static item it_custom[] = {
+ {"Level gauge", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
+ {"Level size", IT_CHOICE, FL_NEW, IC_TUNE, &level_cfg_size, LEVEL_SIZES, N(LEVEL_SIZES), 0,0,0,0, level_changed, 0, "Shrinks the electronic level gauge lines and pitch bars", 0},
+ {"Hide level backdrop", IT_TOGGLE, FL_NEW, IC_VISIBILITY, &level_cfg_nobg, 0,0, 0,0,0,0, level_changed, 0, "Removes the semi-transparent dark backdrop behind the electronic level gauge (Off by default)", 0},
  {"Custom shutter sound", IT_HEADER, 0, -1, 0,0,0,0,0,0,0,0,0,0,0},
  {"Shutter sound", IT_TOGGLE, FL_EXP, IC_GRAPHIC_EQ, &shutsnd_cfg_on, 0,0, 0,0,0,0, shutsnd_toggle_changed, 0, "Off = stock camera sounds; On = custom sound on both mechanical and electronic shutter", 0},
  {"Sound slot", IT_CHOICE, FL_EXP, IC_SD_CARD, &shutsnd_cfg_slot, SHUTSND_SLOTS, N(SHUTSND_SLOTS), 0,0,0,0, shutsnd_slot_changed, 0, "Select SHUTTER1..5.WAV on card (slot 1 also checks SHUTTER.WAV)", 0},
@@ -294,32 +292,28 @@ static item it_custom[] = {
  {"Shutdown splash", IT_TOGGLE, FL_EXP, IC_POWER_SETTINGS_NEW, &splash_cfg_on, 0,0, 0,0,0,0, splash_changed, 0, "Replaces the power-off LUMIX logo with SPLASH.BIN on the card", inf_splash},
  {"Splash hold time", IT_CHOICE, FL_EXP, IC_TIMER, &splash_cfg_hold, SPLASH_HOLDS, N(SPLASH_HOLDS), 0,0,0,0, splash_changed, 0, "Extra time the custom splash stays on screen before power-off", 0},
 };
-static const page pg_custom = {"Custom splash & sound", IC_TUNE, it_custom, N(it_custom), 0};
-extern int ucam_hud_on, ucam_ui_on;   /* usbcam.c: NOVA.CFG webcam_hud; 1 while a stream runs (refreshed by ucam_poll) */
-static void act_webcam(item *it)       /* plain On/Off: On starts the basic stream (the PC app starts 1080p itself), Off stops any */
-{
-    int want = *it->val;
-    if (want != feat_webcam_running()) feat_webcam_toggle();
-    *it->val = feat_webcam_running();
-    if (want && !*it->val) menu_toast(feat_status(), 2200);   /* only a refusal is reported */
-}
 static item it_tools[] = {
 #ifdef NOVA_TEST
  {"Screenshot", IT_ACTION, FL_EXP, IC_SCREENSHOT_MONITOR, 0, 0,0, 0,0,0,0, act_shot, 0, "Save the screen overlay to the card as a BMP", 0},
 #endif
  {"NOVA settings", IT_INFO, FL_LIVE, IC_SAVE, 0, 0,0, 0,0,0,0, 0, 0, "Saved automatically to NOVA.CFG on the card (shortly after a change, once the menu is closed) and read at start-up", inf_cfg},
  {"Reset NOVA settings", IT_ACTION, FL_DANGER, IC_RESTART_ALT, 0, 0,0, 0,0,0,0, act_reset, 0, "Every NOVA setting back to its default and switched off; deletes NOVA.CFG", 0},
- {"USB webcam", IT_TOGGLE, FL_EXP, IC_USB, &ucam_ui_on, 0,0, 0,0,0,0, act_webcam, 0, "Streams the camera picture over USB to the GX80 Webcam app on the PC", 0},
- {"Webcam: camera HUD (experimental)", IT_TOGGLE, FL_EXP, IC_USB, &ucam_hud_on, 0,0, 0,0,0,0, 0, 0, "Adds the camera's HDMI on-screen info to the webcam picture. Experimental: may stop the stream after some seconds. Without HUD is the stable mode", 0},
  G9P_TOOLS_ITEMS,   /* G9P */
- {"Custom splash & sound", IT_SUB, FL_EXP, IC_TUNE, 0, 0,0, 0,0,0,0, 0, &pg_custom, "Configure custom shutdown splash and multi-slot shutter sounds", 0},
 };
 static const char *inf_shots(item *it) { (void)it; static char b[16]; fmt_int(b, (int)p_peek32(0x41e04)); return b; }
-static const char *inf_fw(item *it) { (void)it; return "1.2 + loader v6"; }
+static const char *inf_fw(item *it)
+{
+    (void)it;
+#if NOVA_FW == 13
+    return "1.3 + loader v6";
+#else
+    return "1.2 + loader v6";
+#endif
+}
 static const char *inf_ver(item *it) { (void)it; return NOVA_VERSION; }
 static void act_donate(item *it) { (void)it; menu_donate(); }   /* b225: the support screen (reward code + text) */
 static item it_about[] = {
- {"NOVA", IT_INFO, 0, IC_AUTO_AWESOME, 0, 0,0, 0,0,0,0, 0, 0, "Runs from the SD card, in RAM only. Battery out = gone.", inf_ver},
+ {"NOVA", IT_INFO, 0, IC_INFO, 0, 0,0, 0,0,0,0, 0, 0, "Runs from the SD card, in RAM only. Battery out = gone.", inf_ver},
  {"Firmware", IT_INFO, 0, IC_MEMORY, 0, 0,0, 0,0,0,0, 0, 0, 0, inf_fw},
  {"Shutter count", IT_INFO, 0, IC_PHOTO_CAMERA, 0, 0,0, 0,0,0,0, 0, 0, "Releases counted by the camera since it was made", inf_shots},
  {"Support the developer", IT_ACTION, 0, IC_STAR, 0, 0,0, 0,0,0,0, act_donate, 0, "Shows the developer's reward code", 0},
@@ -329,7 +323,7 @@ static const page pg_video = {"Video", IC_VIDEOCAM, it_video, N(it_video), 0};
 static const page pg_expo = {"Exposure", IC_EXPOSURE, it_expo, N(it_expo), 0};
 static const page pg_focus = {"Focus", IC_CENTER_FOCUS_STRONG, it_focus, N(it_focus), 0};
 static const page pg_over = {"Overlays", IC_GRID_ON, it_over, N(it_over), 0};
-static const page pg_disp = {"Interface", IC_MONITOR, it_disp, N(it_disp), 0};
+static const page pg_disp = {"Personalization", IC_STYLE, it_disp, N(it_disp), 0};
 static const page pg_tools = {"Tools", IC_BUILD, it_tools, N(it_tools), 0};
 static const page pg_about = {"About", IC_INFO, it_about, N(it_about), 0};
 static const page *const TABS[] = {&pg_looks, &pg_video, &pg_expo, &pg_focus, &pg_over, &pg_disp, &pg_tools, &pg_about};

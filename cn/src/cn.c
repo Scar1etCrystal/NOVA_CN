@@ -120,8 +120,9 @@ static glyph g_tmp;
 volatile u32 cn_stats[8];
 u32 cn_diag[6];                                    /* arena / hot / scratch cap / peak / live / lookups, for the host */
 
-extern const font F_XS, F_SM, F_MD, F_MDB, F_LG, F_ROW, F_XL, F_S9L;
-static const glyph *fkey(int i) { static const font *const F[8] = { &F_XS, &F_SM, &F_MD, &F_MDB, &F_LG, &F_ROW, &F_XL, &F_S9L }; return F[i]->g; }
+extern const font F_XS, F_SM, F_MD, F_MDB, F_LG, F_ROW, F_XL;
+static const font CN_NONE;                 /* b322: slot 8 was the S9 typeface; the S9 menu is gone */
+static const glyph *fkey(int i) { static const font *const F[8] = { &F_XS, &F_SM, &F_MD, &F_MDB, &F_LG, &F_ROW, &F_XL, &CN_NONE }; return F[i]->g; }
 /* font -> pack index; F_XL (50 px) has no Chinese store: it only draws film names, and falls back to F_LG like i18n.c */
 static int font_id(const font *f)
 {

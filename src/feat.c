@@ -280,7 +280,7 @@ static int look_pending, boot_look;                                 /* b28, b159
 #define LOOK_SETTLE_MAX 350                                            /* b188: the window opens up to this when an apply
                                                                         * turns out to be expensive: see look_window() */
 #define LOOK_BURST_MS 220                                              /* isolated step vs rapid click/dial burst threshold */
-static u32 look_t0, look_prev, look_last_flush;                        /* timestamps for leading/trailing debounce */
+static u32 look_t0, look_last_flush;                                   /* timestamps for leading/trailing debounce */
 static u32 look_settle;                                                /* dynamic settle window from last apply cost */
 static u32 look_cost;                                                  /* ms the last apply took (measured in feat_tick) */
 static int look_burst;                                                 /* 1 when the latest step arrived inside LOOK_BURST_MS */
@@ -299,7 +299,6 @@ static void look_arm(int kind, int want)
 {
     u32 t = p_ticks();
     look_burst = (look_t0 != 0u && (u32)(t - look_t0) < LOOK_BURST_MS);
-    look_prev = look_t0;
     look_t0 = t ? t : 1u;
     look_settle = look_window();
     lut_kind = kind;
@@ -478,7 +477,7 @@ static void vq_trace_tick(u32 now)
     if (!vq_want || now - last < 500u) return;
     last = now;
     if (p_recording() || p_peek8(S_BASE + 0x15c) != 5) return;                 /* never while recording; MP4 only */
-    if (p_peek8(S_BASE + 0x1db) == (u8)vq_want) { pend = 0; return; }
+    if (p_peek8(S_BASE + 0x1db) == (u8)vq_want && p_peek8(VQ_S2 + 0x8f5) == (u8)vq_want) { pend = 0; return; }
     if (!pend) { pend = now ? now : 1; return; }                               /* drifted: re-apply after it stayed so 1 s */
     if (now - pend < 1000u) return;
     pend = 0; if (p_ui_call((u32)&vq_set_job | 1, (u32)vq_want, 0, 0, 0) >= 0) vq_trace[7]++;
@@ -498,11 +497,14 @@ void feat_vq_boot_check(void)                    /* b27: a hidden id saved by th
  *       the literal words 0x367b78 / 0x367b7c are pointed at NOVA copies with the hidden ids (and 0x80 variants) added.
  * Installed only while a hidden quality is selected, removed on "Camera menu"; journalled code patches, original bytes
  * and literal values checked first (v1.3: addresses through the rewrite; a mismatch refuses, vq_dbg[6] bit flags). */
-#define QV_CMP   0x003677f0u                      /* cmp r0,#2 (02 28) + beq (3e d0): one aligned word */
-#define QV_LIT0  0x00367b78u
-#define QV_LIT1  0x00367b7cu
-#define QV_TAB0  0x0061fa04u
-#define QV_TAB1  0x0061fa2au
+#define QV_CMP      0x003677f0u                   /* cmp r0,#2 (02 28) + beq (3e d0): one aligned word */
+#define QV_LIT0     0x00367b78u
+#define QV_LIT1     0x00367b7cu
+#define QV_TAB0     0x0061fa04u
+#define QV_TAB1     0x0061fa2au
+#define QV_PRO      0x002d7340u                   /* is_pro_key: cmp r0,#0x9b (9b 28) + beq +0x48 (24 d0) */
+#define QV_PRO_ORIG 0xd024289bu
+#define QV_PRO_OFF  0x47702000u                   /* movs r0,#0 ; bx lr -- consumer AAC audio (mp4a) instead of LPCM */
 static u16 qv_tab[2][48]; static int qv_on;
 static int qv_copy(u32 src, u16 *d)
 {
@@ -517,16 +519,19 @@ static int qv_install(void)
     if (p_peek32(QV_CMP) != 0xd03e2802u) { vq_dbg[6] |= 0x100; return -1; }
     if (p_peek32(QV_LIT0) != QV_TAB0 || p_peek32(QV_LIT1) != QV_TAB1) { vq_dbg[6] |= 0x200; return -1; }
     if (qv_copy(QV_TAB0, qv_tab[0]) < 0 || qv_copy(QV_TAB1, qv_tab[1]) < 0) { vq_dbg[6] |= 0x400; return -1; }
+    if (p_peek32(QV_PRO) != QV_PRO_ORIG) { vq_dbg[6] |= 0x800; return -1; }
     __asm volatile("dmb ish" ::: "memory");
-    u32 a = (u32)qv_tab[0], b = (u32)qv_tab[1], w = 0xbf002802u;
+    u32 a = (u32)qv_tab[0], b = (u32)qv_tab[1], w = 0xbf002802u, po = QV_PRO_OFF;
     p_code_patch(QV_LIT0, (const u8 *)&a, 4); p_code_patch(QV_LIT1, (const u8 *)&b, 4);
     p_code_patch(QV_CMP, (const u8 *)&w, 4);                           /* cmp r0,#2 ; nop */
+    p_code_patch(QV_PRO, (const u8 *)&po, 4);
     qv_on = 1; vq_dbg[6] |= 1; return 0;
 }
 static void qv_restore_stock(void)                /* also used at start: leftovers of an earlier NOVA instance */
 {
-    u32 a = QV_TAB0, b = QV_TAB1, w = 0xd03e2802u, v;
+    u32 a = QV_TAB0, b = QV_TAB1, w = 0xd03e2802u, p0 = QV_PRO_ORIG, v;
     if (p_peek32(QV_CMP) == 0xbf002802u) p_code_patch(QV_CMP, (const u8 *)&w, 4);
+    if (p_peek32(QV_PRO) == QV_PRO_OFF)  p_code_patch(QV_PRO, (const u8 *)&p0, 4);
     v = p_peek32(QV_LIT0); if (v != QV_TAB0 && v >= 0x7d0000u && v < 0x920000u) p_code_patch(QV_LIT0, (const u8 *)&a, 4);
     v = p_peek32(QV_LIT1); if (v != QV_TAB1 && v >= 0x7d0000u && v < 0x920000u) p_code_patch(QV_LIT1, (const u8 *)&b, 4);
 }
@@ -667,12 +672,13 @@ void feat_apply_video(void)
     gate_apply();
     c24_apply();
     if (cfg.vq > 0 && c24_state_get()) { cfg.vq = 0; set_status("Hidden quality: switch 4K 24p off first"); }
+    else if (cfg.vq > 0 && og_state() > 0) { cfg.vq = 0; set_status("Hidden quality: switch Open gate off first"); }
     if (cfg.vq > 0 && cfg.vq < (int)sizeof VQ_ID) {
         if (p_peek8(S_BASE + 0x15c) != 5) { set_status("Quality override needs Rec Format = MP4"); cfg.vq = 0; }
         else if (ql_install() < 0 || qv_install() < 0) { cfg.vq = 0; set_status("Hidden quality: camera quality checks not as expected, not applied"); }
         else { if (vq_saved < 0) { vq_saved = p_peek8(q); if (vq_is_hidden((u32)vq_saved)) vq_saved = (int)vq_stock_fallback(); }   /* persisted hidden id after a restart */
                int t = p_ui_call((u32)&vq_set_job | 1, VQ_ID[cfg.vq], 0, 0, 0); if (t >= 0) vq_dbg[3]++; vq_want = VQ_ID[cfg.vq];
-               { extern int c24_fix_extra; c24_fix_extra = VQ_ID[cfg.vq]; } /* b32: repair the LPCM clips after recording (b34: the id picks the tag) */   /* the camera's own setter, in the UI task (instrumented) */
+               { extern int c24_fix_extra; c24_fix_extra = VQ_ID[cfg.vq]; } /* AAC audio via QV_PRO + consumer PANA rewrite in expo.c */
                set_status(t >= 0 ? "Hidden quality selected (camera setter)" : "Hidden quality: camera UI task not reachable"); }
     }
     if (cfg.vq == 0) { vq_want = 0; extern int c24_fix_extra; c24_fix_extra = 0; }
@@ -699,28 +705,6 @@ int feat_sscan_text(char *b)                     /* "SS 50.00 Hz"; 0 = off */
     char *p = s_cat(b, "SS "); p += fmt_int(p, cfg.sscan_hz / 100); *p++ = '.'; *p++ = (char)('0' + cfg.sscan_hz / 10 % 10); *p++ = (char)('0' + cfg.sscan_hz % 10); s_cat(p, " Hz");
     return 1;
 }
-/* USB webcam (usbcam.c, map/webcam.md): the firmware's Wi-Fi live-view JPEG pipeline without Wi-Fi, frames pulled by
- * live/gx80cam.py over USB. Exclusive with NOVA's live analysis (same capture service). */
-#include "usbcam.h"
-void feat_webcam_toggle(void)
-{
-    if (ucam_state() == UCAM_ST_RUN) { ucam_stop(); set_status("USB webcam stopping"); return; }
-    if (ucam_state() == UCAM_ST_STOPPING) { set_status("USB webcam is stopping"); return; }
-    int r = ucam_start_mjpeg(UCAM_SZ_1920 | UCAM_F2_VFMT | UCAM_F2_LAYERJPEG | UCAM_F2_TVCOND | UCAM_F2_ATTACH, 0);   /* b25: the
-                                                   1080p HDMI stream (virtual cable), as the PC app starts it */
-    static const char *const E[] = {"", "USB webcam: busy state", "USB webcam: Wi-Fi live view is running", "USB webcam: firmware callbacks differ, not started", "USB webcam: no live-view capture (recording mode needed)", "USB webcam: only in plain live view, not recording", "USB webcam: configuration refused"};
-    set_status(r < 0 ? E[-r <= 6 ? -r : 1] : "USB webcam on");
-}
-const char *feat_webcam_text(void)
-{
-    static char b[48]; char *p = b; b[0] = 0; int st = ucam_state();
-    if (st == UCAM_ST_RUN) { p = s_cat(p, tr("Running  ")); p += fmt_int(p, (int)ucam_frames()); s_cat(p, tr(" frames")); }
-    else if (st == UCAM_ST_STOPPING) s_cat(p, tr("Stopping"));
-    else if (ucam_last_err()) { p = s_cat(p, tr("Off  (error ")); p += fmt_int(p, ucam_last_err()); s_cat(p, ")"); }
-    else s_cat(p, tr("Off"));
-    return b;
-}
-int feat_webcam_running(void) { return ucam_state() != UCAM_ST_OFF; }
 /* ---------- audio: automatic level control (applies at record start) ---------- */
 void feat_apply_assist(void)
 {
@@ -1184,7 +1168,6 @@ int feat_film_curve_y(const u8 *tab, int s, int x)
  * changes); switching the LUT off puts the previous film back. */
 #define MAXBASE 32
 static char base_name[MAXBASE][CUBE_NAME_LEN]; static u8 base_val[MAXBASE]; static int n_base;
-static int look_stash, stash_on;
 int feat_lut_is_card(int idx) { return idx >= first_gx3 && idx < n_luts; }
 static void card_name(int idx, char *d)          /* file name as stored in NOVA.CFG */
 {
@@ -1301,27 +1284,22 @@ int feat_lut_preview(int idx, u8 *dst)
     if (!ok) return -1;
     int vb = feat_lut_base(idx); lut_blend(dst, dst, ui_lut_strength, vb); return vb;   /* element-wise: in place is fine */
 }
-/* select a Live LUT (1-based, 0 = off) with the base rules above; also used for the base switch of a card LUT */
+/* select a Live LUT (1-based, 0 = off) with strict mutual exclusion against shelf films */
+static int auto_look, auto_lut;
 void feat_lut_select(int lut1)
 {
-    int was = lut_vbase(), old = cfg.lut;
+    int was = lut_vbase(), old = cfg.lut, had_look = cfg.look > 0;
     cfg.lut = lut1 < 0 || lut1 > n_luts ? 0 : lut1;
     int now = lut_vbase();
-    /* b110: one Live LUT straight to another whose V-Log base is the same -- the one thing a LUT switch actually changes
-     * is the 9x9x9 table. Every Photo Style row, every colour family and the film state come out of feat_apply_look()
-     * exactly as they already were, after 45 rows restored (180 register writes) and all 9 family records re-read
-     * (1400+ register reads) -- that is the stall felt while flicking through the list. lut_load() first, so a broken
-     * file still takes the long path and gets its proper "could not read that LUT" handling. */
-    if (old > 0 && cfg.lut > 0 && was == now && lut_load(cfg.lut - 1)) { feat_apply_engine(); pstyle_refresh(); return; }
-    /* b152: the shelf film used to win here -- feat_apply_engine() drops the Live LUT (want_film && want_lut ->
-     * cfg.lut = 0) so that two 3D tables never run in series. With a LUT film loaded (the card remembers one: NOVA.CFG
-     * look=9) that meant every LUT the user picked was switched off again a moment later -- the whole list looked
-     * dead, "whatever I choose the Live LUT is off". A LUT the user picks outranks the film: the film is put aside
-     * (stashed) and comes back when the LUT is switched off. */
-    int film_on = cfg.look > 0 && cfg.look <= n_looks && looks[cfg.look - 1].lut >= 0;
-    if (now && !was) { look_stash = cfg.look; stash_on = 1; cfg.look = 0; }            /* the V-Log base replaces the film */
-    else if (cfg.lut > 0 && film_on) { if (!stash_on) { look_stash = cfg.look; stash_on = 1; } cfg.look = 0; }
-    if (!cfg.lut && stash_on) { cfg.look = look_stash; stash_on = 0; ltune_load(cfg.look); }   /* LUT off: the previous film comes back, with its own fine-tune (b227) */
+    /* b110: switching directly from one Live LUT to another with the same V-Log base only updates the 9x9x9 table. */
+    if (!had_look && old > 0 && cfg.lut > 0 && was == now && lut_load(cfg.lut - 1)) { feat_apply_engine(); pstyle_refresh(); return; }
+    /* Strict mutual exclusion: selecting a Live LUT saves and clears any loaded shelf film; disabling Live LUT stays off. */
+    if (cfg.lut > 0 && cfg.look > 0) {
+        ltune_save(cfg.look);
+        cfg.look = 0; cfg.film_var = 0;
+        auto_look = 0; auto_lut = 0;
+        ltune_load(0);
+    }
     feat_apply_look();                                                                /* curve + colour, then the engine plan */
 }
 void feat_lut_set_base(int idx, int vlog)
@@ -1332,31 +1310,19 @@ void feat_lut_set_base(int idx, int vlog)
     base_store(n, vlog);
     if (active) feat_lut_select(idx + 1);
 }
-/* a film is about to be loaded from the shelf: the Live LUT goes off (the film replaces the base).
- * b123: this used to test lut_vbase() only, i.e. it cleared a V-Log-base LUT and left a camera-style one running. Since
- * b24 a card LUT defaults to camera style, so a GX3 such as LUT01 "5207" stayed selected while a film was loaded and
- * feat_apply_engine() composed it ON TOP of the film table (lut9_compose) -- two 3D LUTs in series, which flattened the
- * whole shelf to a grey, colourless picture. Lumix drops the Real Time LUT when the Photo Style changes; do the same. */
 const u8 *feat_vlog_preview(void) { return vlog_preview; }
-void feat_film_loading(void) { if (cfg.lut) { cfg.lut = 0; stash_on = 0; } grain_session = 1; cfg.film_var = 0; }
-/* b194: switch the loaded film, keeping each film's own fine-tune. The outgoing film's tune is stored first (so the
- * variant feat_film_loading() resets belongs to the outgoing film and is not lost), then the incoming film's is installed.
- * A V-Log LUT keeps the film stashed with its tune still in the working copy: save it back to its own slot, not ltune[0]. */
+void feat_film_loading(void) { if (cfg.lut) cfg.lut = 0; grain_session = 1; cfg.film_var = 0; }
 void feat_look_set(int f)
 {
     if (f == cfg.look) return;
-    int out = cfg.look; if (!out && stash_on) out = look_stash;
-    /* b227: with a Live LUT running, the working copy holds that LUT's edits (its opacity, tone, mixer, WB, grain) --
-     * saving it into the stashed film's slot would rewrite a film the user never touched. Skip the save: the stashed
-     * film keeps the tune it had, and ltune_load(f) below brings the incoming film's own back. */
-    if (cfg.look) ltune_save(out);
+    if (cfg.look) ltune_save(cfg.look);
     feat_film_loading();                                          /* Live LUT off, film_var reset (installed back below) */
     cfg.look = f;
     ltune_load(f);
 }
 /* V-Log L films load their companion LUT automatically (built-in tables, vlogluts.h): "V-Log L" -> V-Gamut,
  * "V-Log L (709 colour)" -> black lift; look files from the card whose name starts with "VLogL" -> lift (V-Gamut if the
- * name contains "VG"). The user's own LUT choice is put back when a film without a companion is loaded. */
+ * name contains "VG"). Switching away clears the companion LUT (strict mutual exclusion). */
 static int pfx(const char *s, const char *w) { while (*w) if (*s++ != *w++) return 0; return 1; }
 static int has_sub(const char *s, const char *w) { for (; *s; s++) if (pfx(s, w)) return 1; return 0; }
 int feat_vlog_companion(int lk)
@@ -1367,16 +1333,14 @@ int feat_vlog_companion(int lk)
     if (pfx(n, "VLogL")) return has_sub(n, "VG") ? VLOG_VGO : VLOG_LIFT;
     return -1;
 }
-static int auto_look, auto_lut, lut_before;
 static void companion_lut(void)
 {
     int comp = feat_vlog_companion(cfg.look);
     if (comp >= 0) {
         if (auto_look != cfg.look) {                                     /* a V-Log film was just loaded */
-            if (!auto_look) lut_before = cfg.lut;                        /* the user's own choice (kept across V-Log films) */
             cfg.lut = n_pack_luts + comp + 1; auto_lut = cfg.lut; auto_look = cfg.look;
         }                                                                /* same film again (tuning): leave the LUT as it is */
-    } else if (auto_look) { if (cfg.lut == auto_lut) cfg.lut = lut_before; auto_look = 0; auto_lut = 0; }
+    } else if (auto_look) { if (cfg.lut == auto_lut) cfg.lut = 0; auto_look = 0; auto_lut = 0; }
 }
 /* ---------- image-processing engine (Live LUT / film / tone / WB / texture) ---------- */
 void feat_apply_engine(void)
@@ -1385,11 +1349,7 @@ void feat_apply_engine(void)
     int want_tone = cfg.live && (have_look || tone_active()), want_sat = cfg.live && cfg.look_sat, want_tex = cfg.texture > 0 && cfg.texture <= 3;
     if (want_lut && !lut_load(cfg.lut - 1)) { want_lut = 0; cfg.lut = 0; set_status("Could not read that LUT (file missing or not a 3D .cube)"); }
     int want_film = lutfilm_active() && !lut_vbase();
-    /* b124: a shelf film and a Live LUT are two complete grades and they compose into mud (two 3D LUTs in series cost
-     * 33-38 % of the mid-tone chroma). Whichever path put both of them on, the film wins and the LUT goes - this is
-     * what the camera itself does when the Photo Style changes, and it makes the engine independent of whoever wrote
-     * cfg.lut last (feat_film_loading, companion_lut, a saved configuration). */
-    if (want_film && want_lut) { want_lut = 0; cfg.lut = 0; }
+    if (have_look && want_lut && feat_vlog_companion(cfg.look) < 0) { want_lut = 0; cfg.lut = 0; }
     /* b128: the tone flag is the only field where a shelf film and a Live LUT differ in the plan, and the camera renders
      * a loaded film in pure grey (every film at its own grey level, so the curves do reach the picture) while a Live LUT
      * with the same kind of table stays in colour. The film's curve is already installed into every Photo Style row by
@@ -1645,7 +1605,7 @@ void feat_screenshot(void)
     X(vq,0,8) X(br4k,0,3) X(open_gate,0,1) X(c24,0,3) X(sscan,0,1) X(alc_off,0,1) X(ecm,0,1)
 extern int og_uv; void og_uv_changed(void);
 /* settings that are not fields of cfg: {key, variable, min, max, default} */
-#define EXTRA_ITEMS(X) X(og_uv, og_uv, 0, 1, 0) X(webcam_hud, ucam_hud_on, 0, 1, 0) \
+#define EXTRA_ITEMS(X) X(og_uv, og_uv, 0, 1, 0) \
     X(film_wb, film_wb_on, 0, 1, 1) X(wb_ab, wb_shift_ab, -12, 12, 0) X(wb_gm, wb_shift_gm, -12, 12, 0) \
     X(custom_splash, splash_cfg_on, 0, 1, 0) X(splash_hold, splash_cfg_hold, 0, 4, 0) \
     X(shutter_snd, shutsnd_cfg_on, 0, 1, 0) X(shutter_slot, shutsnd_cfg_slot, 0, 4, 0) X(shutter_vol, shutsnd_cfg_vol, 0, 3, 1) \
@@ -1666,7 +1626,7 @@ void feat_defaults(void)
     p_memset(&cfg, 0, sizeof cfg);
     p_memset(fav_bits, 0, sizeof fav_bits);
     for (int i = 0; i < MAX_TUNE; i++) p_memcpy(&ltune[i], &LTUNE_DEF, sizeof LTUNE_DEF);      /* b194: per-film fine-tune */
-    cfg.look_strength = 100; cfg.look_colour = 1; auto_look = auto_lut = 0; stash_on = 0; cfg.opacity = 100; cfg.guide_color = 0; cfg.guide_dim = 2; cfg.sscan_hz = 5000;     cfg.grain = 1;   /* b158: photo grain OFF by default (1 = Off; 0 was
+    cfg.look_strength = 100; cfg.look_colour = 1; auto_look = auto_lut = 0; cfg.opacity = 100; cfg.guide_color = 0; cfg.guide_dim = 2; cfg.sscan_hz = 5000;     cfg.grain = 1;   /* b158: photo grain OFF by default (1 = Off; 0 was
                                                                       * "film default", i.e. every film's own amount) */
     cfg.touch = 1;    /* touch pass (night 4): the touch hook is installed by default (not stored in NOVA.CFG). The old
                        * Interface > Touch control switch is gone (b199): touch is always on, menu_touch_on stays 1 and
@@ -1949,6 +1909,7 @@ static void cfg_parse(char *buf)
         if (cfg.lut > n_luts || !name19(lut_name[cfg.lut - 1], lutname)) { int f = 0; for (int i = 0; i < n_luts && !f; i++) if (name19(lut_name[i], lutname)) f = i + 1; cfg.lut = f; }
     }
     if (cfg.lut > n_luts) cfg.lut = 0;
+    if (cfg.look > 0 && cfg.lut > 0 && feat_vlog_companion(cfg.look) < 0) cfg.lut = 0;
     cfg.cam_accent = 0;                    /* b157: Interface > "Camera menu theme" is gone -- the card may still carry
                                             * cam_accent=1..5, and a stale value would keep restyling the camera's own
                                             * menus with no way to switch it back. The theme lives in RAM only, so
@@ -2024,7 +1985,7 @@ void feat_boot_apply(void)
     int w_stamp = g9g_cfg_stamp, w_hal = g9g_cfg_hal;
     config w_cfg = cfg;
     cfg.look = 0; cfg.look_strength = 100; cfg.look_sat = 0; cfg.look_colour = 1;
-    cfg.live = 0; cfg.lut = 0; auto_look = auto_lut = 0; stash_on = 0;
+    cfg.live = 0; cfg.lut = 0; auto_look = auto_lut = 0;
     cfg.film_var = 0; cfg.grain = 1; cfg.lmonod = 0; cfg.texture = 0;
     g9g_cfg_stamp = 0; g9g_cfg_hal = 0;
     cfg.t_contrast = cfg.t_shadows = cfg.t_highlights = cfg.t_black = cfg.t_white = cfg.t_mid = 0;
@@ -2038,6 +1999,7 @@ void feat_boot_apply(void)
     cfg.film_var = w_cfg.film_var; cfg.grain = w_cfg.grain;
     g9g_cfg_stamp = w_stamp; g9g_cfg_hal = w_hal;
     cfg.lmonod = w_cfg.lmonod; cfg.texture = w_cfg.texture; cfg.lut = w_cfg.lut; cfg.live = w_cfg.live;
+    if (cfg.look > 0 && cfg.lut > 0 && feat_vlog_companion(cfg.look) < 0) cfg.lut = 0;
     cfg.t_contrast = w_cfg.t_contrast; cfg.t_shadows = w_cfg.t_shadows; cfg.t_highlights = w_cfg.t_highlights;
     cfg.t_black = w_cfg.t_black; cfg.t_white = w_cfg.t_white; cfg.t_mid = w_cfg.t_mid;
     cfg.cm_s0 = w_cfg.cm_s0; cfg.cm_s1 = w_cfg.cm_s1; cfg.cm_s2 = w_cfg.cm_s2; cfg.cm_s3 = w_cfg.cm_s3;
@@ -2090,7 +2052,7 @@ void feat_init(void)
     luts_scan();              nova_boot_stamp(2);
     user_looks_scan();        nova_boot_stamp(3);
     feat_load();              nova_boot_stamp(4);
-    i18n_init(); ucam_init(); nova_boot_stamp(5);
+    i18n_init();              nova_boot_stamp(5);
 }
 /* b26: menu freezes on the camera (b25). Longest time each step of NOVA's loop took, with the menu open / closed, for USB
  * reads: nova_step_max[id] (ms), nova_step_open[id] = same while a menu was open. ids: 0 render (fw.c), 1 NOVA.CFG
